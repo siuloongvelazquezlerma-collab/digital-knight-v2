@@ -859,17 +859,53 @@ body.search-empty {
 @media screen and (max-width: 1023px) and (orientation: portrait) {
   .search-header {
     top: 0;
-    height: auto;
+    height: calc(env(safe-area-inset-top) + 78px);
+    min-height: 78px;
     transform: none;
+    align-items: flex-start;
+    padding: calc(env(safe-area-inset-top) + 12px) 12px 10px;
+  }
+
+  .search-container {
+    height: 56px;
+  }
+
+  .search-header input[type="text"] {
+    height: 56px;
+    min-height: 56px;
+    padding: 14px 52px 14px 52px;
+    font-size: 16px;
+  }
+
+  .search-icon {
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .clear-icon {
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .search-layout-spacer {
+    display: block;
+    height: calc(env(safe-area-inset-top) + 78px);
   }
 
   #movieContainer {
     margin-top: 0;
-    padding-top: 82px;
+    padding: 8px 10px 96px;
   }
 
   .genre-container {
-    margin-top: 82px;
+    margin-top: 8px;
+    padding-left: 10px;
+  }
+
+  .no-results {
+    margin-top: 24px;
   }
 
   body.search-empty {
