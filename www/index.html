@@ -53,10 +53,16 @@
     
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="style-logo.css">
+  <link rel="stylesheet" href="christmas-theme.css">
+  <link rel="prefetch" href="main.html" as="document">
+  <link rel="prefetch" href="main-optimizado.css" as="style">
+  <link rel="prefetch" href="christmas-snow.js" as="script">
+
+  </head>
 
   <body>
 
-<div id="opening" role="status" aria-label="Cargando Digital Knight">
+<div id="opening" class="christmas-theme" role="status" aria-label="Cargando Digital Knight">
 
     <canvas id="snow"></canvas>
 
@@ -67,6 +73,7 @@
 
 </div>
 
+<script src="christmas-snow.js"></script>
 
 <script type="module">
 
@@ -78,19 +85,41 @@ window.addEventListener('load', async () => {
         setTimeout(resolve, 5500)
     );
 
-    const {
-        data:{session}
-    } = await supabase.auth.getSession();
+    let target = "login.html";
 
-    if(session){
+    try {
+        const sessionPromise = supabase.auth.getSession();
+        const timeoutPromise = new Promise(resolve =>
+            setTimeout(() => resolve({ data: { session: null } }), 3500)
+        );
 
-        window.location.replace("main.html");
+        const {
+            data:{session}
+        } = await Promise.race([sessionPromise, timeoutPromise]);
 
-    }else{
-
-        window.location.replace("login.html");
-
+        if(session){
+            target = "main.html";
+        }
+    } catch (error) {
+        console.error("No se pudo comprobar la sesión al salir del loader:", error);
     }
+
+    fetch(target, { cache: "force-cache" }).catch(() => {});
+
+    const opening = document.getElementById("opening");
+    if (opening) {
+        opening.classList.add("is-leaving");
+    }
+
+    await new Promise(resolve =>
+        setTimeout(resolve, 650)
+    );
+
+    if (target === "main.html") {
+        sessionStorage.setItem("enteredFromChristmasLoader", "true");
+    }
+
+    window.location.replace(target);
 
 });
 
@@ -98,3 +127,4 @@ window.addEventListener('load', async () => {
 
 
 </body>
+</html>

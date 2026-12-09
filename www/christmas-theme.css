@@ -1,0 +1,150 @@
+/*
+  TEMA NAVIDEÑO SEPARADO
+  ----------------------
+  Este archivo no reemplaza style.css ni el estilo original.
+  Las imágenes se pueden cambiar sin tocar el loader ni el diseño principal.
+*/
+
+#opening.christmas-theme {
+  --christmas-bg-portrait: url('fondo-navidad-vertical.webp');
+  --christmas-bg-landscape: url('fondo-navidad-vertical.webp');
+  background:
+    radial-gradient(circle at 50% 18%, rgba(119, 180, 222, 0.35), transparent 38%),
+    radial-gradient(circle at top, #12365f, #071524 68%, #02060c);
+}
+
+#opening.christmas-theme::before,
+#opening.christmas-theme::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+#opening.christmas-theme::before {
+  z-index: 0;
+  background:
+    linear-gradient(to bottom, rgba(1, 7, 16, 0.04), rgba(1, 7, 16, 0.38)),
+    var(--christmas-bg-portrait) center / cover no-repeat;
+}
+
+#opening.christmas-theme::after {
+  z-index: 1;
+  background: linear-gradient(to bottom, transparent 52%, rgba(1, 7, 16, 0.58) 100%);
+}
+
+@media (orientation: landscape) {
+  #opening.christmas-theme::before {
+    background:
+      linear-gradient(to bottom, rgba(1, 7, 16, 0.04), rgba(1, 7, 16, 0.38)),
+      var(--christmas-bg-landscape) center / cover no-repeat;
+  }
+}
+
+#opening.christmas-theme #logo-opening,
+#opening.christmas-theme #loader-opening,
+#opening.christmas-theme #snow {
+  position: relative;
+  z-index: 3;
+}
+
+#opening.christmas-theme #snow,
+.christmas-snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#opening.christmas-theme #snow {
+  z-index: 4;
+}
+
+.christmas-snow {
+  z-index: 9997;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #opening.christmas-theme #snow,
+  .christmas-snow {
+    opacity: 0.42;
+  }
+}
+
+/* Salida suave del index hacia main.html o login.html */
+#opening.christmas-theme {
+  transition: opacity 0.65s ease, filter 0.65s ease, transform 0.65s cubic-bezier(.22, 1, .36, 1);
+}
+
+#opening.christmas-theme.is-leaving {
+  opacity: 0;
+  filter: blur(10px);
+  transform: scale(1.025);
+}
+
+#opening.christmas-theme.is-leaving #logo-opening,
+#opening.christmas-theme.is-leaving #loader-opening {
+  opacity: 0;
+  transition: opacity 0.38s ease, transform 0.38s ease;
+}
+
+#opening.christmas-theme.is-leaving #logo-opening {
+  transform: scale(1.12);
+}
+
+/* Entrada suave al abrir main.html */
+body.christmas-page-enter {
+  animation: christmasPageEnter 0.72s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes christmasPageEnter {
+  from {
+    opacity: 0;
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* Transición nativa entre index.html y main.html en navegadores compatibles */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: christmasOldPage 0.45s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: christmasNewPage 0.55s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes christmasOldPage {
+  to { opacity: 0; filter: blur(5px); }
+}
+
+@keyframes christmasNewPage {
+  from { opacity: 0; filter: blur(5px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #opening.christmas-theme,
+  #opening.christmas-theme.is-leaving,
+  #opening.christmas-theme.is-leaving #logo-opening,
+  #opening.christmas-theme.is-leaving #loader-opening,
+  body.christmas-page-enter {
+    transition: none;
+    animation: none;
+  }
+}

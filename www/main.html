@@ -73,11 +73,38 @@
   <link rel="stylesheet" href="style.css">
  
   <link rel="stylesheet" href="main-optimizado.css">
+  <!-- Tema navideño separado: retirar estas dos líneas después de diciembre -->
+  <link rel="stylesheet" href="christmas-theme.css">
 
 
  
   </head>
   <body>
+    <style>
+      html, body { background: #01011d !important; }
+      body.christmas-main-enter {
+        opacity: 0;
+      }
+      body.christmas-main-enter.main-ready {
+        opacity: 1;
+        transition: opacity 0.55s cubic-bezier(.22, 1, .36, 1);
+      }
+    </style>
+    <script>
+      (function () {
+        if (sessionStorage.getItem('enteredFromChristmasLoader') === 'true') {
+          document.body.classList.add('christmas-main-enter');
+          sessionStorage.removeItem('enteredFromChristmasLoader');
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              document.body.classList.add('main-ready');
+            });
+          });
+        }
+      })();
+    </script>
+
+  <canvas id="christmas-snow" class="christmas-snow" aria-hidden="true"></canvas>
    
       
     
@@ -8210,6 +8237,7 @@
   <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
 
   <script src="main-optimizado.js"></script>
+  <script src="christmas-snow.js"></script>
   <script type="module" src="script.js"></script>
 <script src="notifications.js"></script>
 <script src="pjax.js"></script>
