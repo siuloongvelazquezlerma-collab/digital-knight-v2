@@ -204,6 +204,22 @@ function setMobileMenuState(isOpen) {
 
   clearMenuAutoCloseTimer();
 
+  const drawerMode = isDrawerMenuMode();
+
+  if (!drawerMode) {
+    tabsContainer.classList.remove('open', 'hidden');
+    tabsContainer.style.transform = '';
+    tabsContainer.style.transition = '';
+    document.body.classList.remove('menu-open');
+    mobileMenuBackdrop?.classList.remove('visible');
+    menuToggles.forEach((toggle) => {
+      toggle.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Abrir menú');
+    });
+    return;
+  }
+
   if (isOpen) {
     tabsContainer.classList.remove('hidden');
     tabsContainer.style.transition = '';
@@ -230,9 +246,9 @@ function setMobileMenuState(isOpen) {
   });
 }
 
-setMobileMenuState(false);
-
 const isDrawerMenuMode = () => window.matchMedia('(max-width: 1024px), (orientation: landscape)').matches;
+
+setMobileMenuState(false);
 
 function attachSwipeToMenu() {
   const tabsContainer = document.querySelector('.tabs');
@@ -557,12 +573,11 @@ if (
 
 }
 
-
-// ==========================================
-// OBTENER CONJUNTO
-// ==========================================
-
 const conjunto = datos[conjuntoElegido];
+
+if (!conjunto) {
+    throw new Error(`No existe el conjunto seleccionado: ${conjuntoElegido}`);
+}
 
 
         // ==========================================
@@ -988,18 +1003,18 @@ if (targetSwiperEl) {
 }
 
 
-// ==========================================
-// Mostrar sección de contenido
-// ==========================================
+    // ==========================================
+    // Mostrar sección de contenido
+    // ==========================================
 
-sectionContents.forEach(sectionContent => {
+    sectionContents.forEach(sectionContent => {
 
-    sectionContent.style.display =
-        sectionContent.dataset.section === targetId
-            ? 'block'
-            : 'none';
+        sectionContent.style.display =
+            sectionContent.dataset.section === targetId
+                ? 'block'
+                : 'none';
 
-});
+    });
 
 
 // ==========================================
@@ -1742,7 +1757,6 @@ if (window.matchMedia('(max-width: 1024px), (orientation: landscape)').matches) 
     tabsContainer.classList.remove('open');
   }
 }
-
 
 // ==== Movie sections con flechas ====
 document.querySelectorAll('.movie-section').forEach(section => {
