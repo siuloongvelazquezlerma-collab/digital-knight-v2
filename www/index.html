@@ -3,12 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-    <!-- Tema original (restaurar al terminar Halloween)
     <meta name="theme-color" content="#01011d">
     <meta name="msapplication-navbutton-color" content="#01011d">
-    -->
-    <meta name="theme-color" content="#160306">
-    <meta name="msapplication-navbutton-color" content="#160306">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#01011d" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="dark">
@@ -57,33 +53,27 @@
     
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="style-logo.css">
+  <link rel="stylesheet" href="christmas-theme.css">
+  <link rel="prefetch" href="main.html" as="document">
+  <link rel="prefetch" href="main-optimizado.css" as="style">
+  <link rel="prefetch" href="christmas-snow.js" as="script">
+
+  </head>
 
   <body>
 
-<!-- INICIO ORIGINAL: descomenta este bloque al terminar Halloween
-<div id="opening">
+<div id="opening" class="christmas-theme" role="status" aria-label="Cargando Digital Knight">
 
     <canvas id="snow"></canvas>
 
     <img id="logo-opening"
-         src="new-logo-2026.png">
+         src="new-logo-2026.png" alt="Digital Knight">
 
-    <div id="loader-opening"></div>
+    <div id="loader-opening" aria-label="Cargando"></div>
 
 </div>
-FIN ORIGINAL -->
 
-<!-- Portada con fondo tipo GIF de sangre sobre toda la pantalla -->
-<div id="opening" class="opening-halloween brutal" role="status" aria-label="Cargando Digital Knight">
-    <div class="blood-gif-bg" aria-hidden="true"></div>
-    <div class="halloween-content">
-        <span class="halloween-kicker">Especial de octubre</span>
-        <img id="logo-opening" src="new-logo-2026.png" alt="Digital Knight">
-        <p class="halloween-message">La noche acaba de comenzar</p>
-        <div id="loader-opening" aria-label="Cargando"></div>
-    </div>
-</div>
-
+<script src="christmas-snow.js"></script>
 
 <script type="module">
 
@@ -91,25 +81,45 @@ import { supabase } from './js/supabaseClient.js';
 
 window.addEventListener('load', async () => {
 
-    // Duración original del splash: setTimeout(resolve, 4500)
-    // Halloween: dejamos la ambientación visible un poco más.
     await new Promise(resolve =>
-        setTimeout(resolve, 8500)
+        setTimeout(resolve, 5500)
     );
 
-    const {
-        data:{session}
-    } = await supabase.auth.getSession();
+    let target = "login.html";
 
-    if(session){
+    try {
+        const sessionPromise = supabase.auth.getSession();
+        const timeoutPromise = new Promise(resolve =>
+            setTimeout(() => resolve({ data: { session: null } }), 3500)
+        );
 
-        window.location.replace("main.html");
+        const {
+            data:{session}
+        } = await Promise.race([sessionPromise, timeoutPromise]);
 
-    }else{
-
-        window.location.replace("login.html");
-
+        if(session){
+            target = "main.html";
+        }
+    } catch (error) {
+        console.error("No se pudo comprobar la sesión al salir del loader:", error);
     }
+
+    fetch(target, { cache: "force-cache" }).catch(() => {});
+
+    const opening = document.getElementById("opening");
+    if (opening) {
+        opening.classList.add("is-leaving");
+    }
+
+    await new Promise(resolve =>
+        setTimeout(resolve, 650)
+    );
+
+    if (target === "main.html") {
+        sessionStorage.setItem("enteredFromChristmasLoader", "true");
+    }
+
+    window.location.replace(target);
 
 });
 
@@ -117,3 +127,4 @@ window.addEventListener('load', async () => {
 
 
 </body>
+</html>

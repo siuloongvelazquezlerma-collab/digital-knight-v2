@@ -13,9 +13,12 @@ function renderMovies(query = "") {
 
     if (!query) {
         genreContainer.style.display = "block";
+        document.body.classList.add("search-empty");
+        window.scrollTo({ top: 0, behavior: "instant" });
         return;
     } else {
         genreContainer.style.display = "none";
+        document.body.classList.remove("search-empty");
     }
 
     const queryLower = query.toLowerCase();
@@ -41,19 +44,23 @@ function renderMovies(query = "") {
         return;
     }
 
-    filteredMovies.forEach(movie => {
+    const fragment = document.createDocumentFragment();
+
+    filteredMovies.forEach((movie, index) => {
         const movieItem = document.createElement("a");
         movieItem.classList.add("movie-item");
         movieItem.href = movie.link;
         movieItem.innerHTML = `
-          <img src="${movie.poster}" alt="${movie.title}">
+          <img src="${movie.poster}" alt="${movie.title}" loading="${index < 12 ? 'eager' : 'lazy'}" decoding="async">
           <div class="movie-info">
             <div class="movie-title">${movie.title}</div>
             <div class="movie-details">${movie.details}</div>
           </div>
         `;
-        movieContainer.appendChild(movieItem);
+        fragment.appendChild(movieItem);
     });
+
+    movieContainer.appendChild(fragment);
 }
 
 // --------------------
@@ -97,7 +104,6 @@ document.addEventListener("click", (e) => {
 // --------------------
 // Loader (eliminado: la página ahora aparece con un fade suave definido en CSS)
 // --------------------
-
 // --------------------
 // Gestión de imágenes de perfil
 // --------------------
