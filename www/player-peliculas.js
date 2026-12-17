@@ -1,6 +1,82 @@
 // 🆔 Asegura que tengas el ID de la película global
 const movieId = window.movieId || 'unknown-id';
 
+// Carrusel de recomendaciones: solo se activa cuando el viewport está en landscape.
+(function inicializarCarruselSugerencias() {
+  const sections = Array.from(document.querySelectorAll('.sugerencias-section'));
+  if (!sections.length) return;
+
+  const landscapeQuery = window.matchMedia('(orientation: landscape)');
+  const resizeObserver = typeof ResizeObserver !== 'undefined'
+    ? new ResizeObserver(entries => {
+        entries.forEach(entry => updateSection(entry.target.closest('.sugerencias-section')));
+      })
+    : null;
+
+  function updateSection(section) {
+    const track = section.querySelector('.sugerencias-grid');
+    const previous = section.querySelector('.sugerencias-carousel-arrow--prev');
+    const next = section.querySelector('.sugerencias-carousel-arrow--next');
+    if (!track || !previous || !next) return;
+
+    const hasOverflow = track.scrollWidth > track.clientWidth + 2;
+    previous.classList.toggle('is-visible', hasOverflow);
+    next.classList.toggle('is-visible', hasOverflow);
+    previous.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+  }
+
+  function setLandscapeMode() {
+    const enabled = landscapeQuery.matches;
+
+    sections.forEach(section => {
+      const track = section.querySelector('.sugerencias-grid');
+      if (!track) return;
+
+      section.classList.toggle('sugerencias-carousel-active', enabled);
+
+      if (enabled && !section.querySelector('.sugerencias-carousel-arrow')) {
+        const previous = document.createElement('button');
+        previous.type = 'button';
+        previous.className = 'sugerencias-carousel-arrow sugerencias-carousel-arrow--prev';
+        previous.setAttribute('aria-label', 'Ver recomendaciones anteriores');
+        previous.innerHTML = '<span class="material-icons" aria-hidden="true">chevron_left</span>';
+
+        const next = document.createElement('button');
+        next.type = 'button';
+        next.className = 'sugerencias-carousel-arrow sugerencias-carousel-arrow--next';
+        next.setAttribute('aria-label', 'Ver más recomendaciones');
+        next.innerHTML = '<span class="material-icons" aria-hidden="true">chevron_right</span>';
+
+        previous.addEventListener('click', () => {
+          track.scrollBy({ left: -Math.max(track.clientWidth * 0.75, 240), behavior: 'smooth' });
+        });
+        next.addEventListener('click', () => {
+          track.scrollBy({ left: Math.max(track.clientWidth * 0.75, 240), behavior: 'smooth' });
+        });
+
+        section.append(previous, next);
+        track.addEventListener('scroll', () => updateSection(section), { passive: true });
+        track.querySelectorAll('img').forEach(image => {
+          image.addEventListener('load', () => updateSection(section), { once: true });
+        });
+        resizeObserver?.observe(track);
+      }
+
+      requestAnimationFrame(() => updateSection(section));
+    });
+  }
+
+  setLandscapeMode();
+  window.addEventListener('resize', setLandscapeMode, { passive: true });
+  document.addEventListener('fullscreenchange', setLandscapeMode);
+  if (landscapeQuery.addEventListener) {
+    landscapeQuery.addEventListener('change', setLandscapeMode);
+  } else {
+    landscapeQuery.addListener(setLandscapeMode);
+  }
+})();
+
 // =========================================================
 // ⭐ DESCARGAS EXCLUSIVAS PREMIUM
 // El botón de descarga solo se muestra a usuarios Premium.
@@ -1668,3 +1744,108 @@ if (typeof Android !== "undefined") {
   window.open(url, "_blank");
 }
 }
+
+// En PC/TV, agranda y acerca los controles a una zona centrada del reproductor.
+// El breakpoint deja intacto el diseño compacto de teléfonos.
+(function ajustarControlesPantallaGrande() {
+  const style = document.createElement('style');
+  style.textContent = `
+    @media (min-width: 1024px) {
+      #controls .top-bar {
+        padding: clamp(22px, 2.2vw, 44px) clamp(28px, 3vw, 64px);
+        box-sizing: border-box;
+      }
+
+      #controls .icon-btn {
+        font-size: clamp(34px, 2.4vw, 48px);
+      }
+
+      #controls .center-controls {
+        gap: clamp(54px, 5vw, 110px);
+      }
+
+      #controls .center-controls .btn {
+        padding: 12px;
+      }
+
+      #controls .center-controls .btn .material-icons {
+        font-size: clamp(68px, 5vw, 96px);
+      }
+
+      #controls .bottom-bar {
+        left: 50%;
+        bottom: clamp(22px, 3vh, 48px);
+        width: min(92%, 1600px);
+        padding: clamp(20px, 2.2vw, 38px) clamp(28px, 3vw, 52px);
+        box-sizing: border-box;
+        transform: translateX(-50%);
+      }
+
+      #controls #episodeHeader .title {
+        font-size: clamp(24px, 1.7vw, 34px);
+      }
+
+      #controls #episodeHeader .subtitle {
+        font-size: clamp(18px, 1.2vw, 24px);
+      }
+
+      #controls .progress-container {
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+
+      #controls .progress,
+      #controls .progress::-webkit-slider-runnable-track,
+      #controls .progress-container .buffer-bar {
+        height: 8px;
+      }
+
+      #controls .progress::-webkit-slider-thumb {
+        width: 20px;
+        height: 20px;
+      }
+
+      #controls .progress::-moz-range-thumb {
+        width: 20px;
+        height: 20px;
+      }
+
+      #controls .time {
+        font-size: clamp(17px, 1.1vw, 21px);
+      }
+
+      #dk-player-actions-row {
+        min-height: 58px;
+      }
+
+      #dk-volume-control {
+        gap: 12px !important;
+        padding: 10px 0 !important;
+      }
+
+      #dk-volume-icon {
+        font-size: 32px !important;
+      }
+
+      #dk-volume-slider {
+        width: 150px !important;
+        height: 6px !important;
+      }
+
+      #dk-player-actions-row .extra-controls {
+        gap: clamp(48px, 5vw, 110px) !important;
+      }
+
+      #dk-player-actions-row .extra-controls .btn .material-icons {
+        font-size: 34px;
+      }
+
+      #dk-player-actions-row .extra-controls .btn .label {
+        font-size: 18px;
+      }
+    }
+  `;
+
+  document.head.appendChild(style);
+})();
+

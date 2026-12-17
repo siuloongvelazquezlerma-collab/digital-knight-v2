@@ -148,3 +148,111 @@ body.christmas-page-enter {
     animation: none;
   }
 }
+
+/* Campaña temporal de Avengers: Doomsday, activada únicamente desde index.html. */
+#opening-brand {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.opening-logo-slot {
+  display: grid;
+  place-items: center;
+}
+
+.opening-logo-slot > img {
+  grid-area: 1 / 1;
+}
+
+#opening-campaign-background,
+#logo-opening-doomsday {
+  display: none;
+}
+
+#opening.doomsday-theme #opening-campaign-background {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(1, 7, 16, 0.16), rgba(1, 7, 16, 0.46)),
+    url('https://image.tmdb.org/t/p/original/2oPPF5Rerwk4rWjp8HB5Kis1LCv.jpg') center / cover no-repeat;
+  opacity: 0;
+  animation: doomsdayBackgroundReveal 18s ease-in-out forwards;
+}
+
+#opening.doomsday-theme #logo-opening {
+  position: relative;
+  z-index: 3;
+  animation: doomsdayAppLogoFade 18s ease-in-out both;
+}
+
+#opening.doomsday-theme #logo-opening-doomsday {
+  display: block;
+  position: relative;
+  z-index: 3;
+  width: min(78vw, 420px);
+  max-height: 38vh;
+  object-fit: contain;
+  opacity: 0;
+  filter: blur(8px) brightness(0.7);
+  animation: doomsdayLogoReveal 18s ease-in-out both;
+}
+
+#opening.doomsday-theme #loader-opening {
+  animation:
+    doomsdayLoaderColor 18s ease-in-out forwards,
+    spinIntro 1.1s linear infinite;
+}
+
+@keyframes doomsdayBackgroundReveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes doomsdayAppLogoFade {
+  0% { opacity: 0; transform: scale(0.4); filter: blur(6px); }
+  14% { opacity: 1; transform: scale(1); filter: blur(0); }
+  40% { opacity: 1; transform: scale(1); filter: blur(0); }
+  70%, 100% { opacity: 0; transform: scale(1.04); filter: blur(5px); }
+}
+
+@keyframes doomsdayLogoReveal {
+  0%, 32% { opacity: 0; transform: scale(0.92); filter: blur(8px) brightness(0.7); }
+  68%, 100% { opacity: 1; transform: scale(1); filter: blur(0) brightness(1); }
+}
+
+@keyframes doomsdayLoaderColor {
+  0% {
+    background: conic-gradient(from 90deg, #0066ff21 0%, #0066ff 60%, #ffffff 80%, #afafaf00 30%);
+  }
+  100% {
+    background: conic-gradient(from 90deg, #123c2a 0%, #168653 60%, #9de5bf 80%, #afafaf00 30%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #opening.doomsday-theme #opening-campaign-background,
+  #opening.doomsday-theme #logo-opening,
+  #opening.doomsday-theme #logo-opening-doomsday,
+  #opening.doomsday-theme #loader-opening {
+    animation: none;
+  }
+
+  #opening.doomsday-theme #opening-campaign-background,
+  #opening.doomsday-theme #logo-opening-doomsday {
+    opacity: 1;
+  }
+
+  #opening.doomsday-theme #loader-opening {
+    background: conic-gradient(from 90deg, #123c2a 0%, #168653 60%, #9de5bf 80%, #afafaf00 30%);
+  }
+
+  #opening.doomsday-theme #logo-opening {
+    opacity: 0;
+  }
+}

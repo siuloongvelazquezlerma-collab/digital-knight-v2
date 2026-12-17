@@ -15,6 +15,11 @@
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
+  const isDoomsdayOpening = canvas.id === 'snow'
+    && document.getElementById('opening')?.classList.contains('doomsday-theme');
+  const snowStartedAt = performance.now();
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   let width = 0;
   let height = 0;
   let flakes = [];
@@ -50,6 +55,13 @@
   function draw() {
     ctx.clearRect(0, 0, width, height);
 
+    const colorProgress = isDoomsdayOpening
+      ? (reducedMotion ? 1 : Math.min((performance.now() - snowStartedAt) / 18000, 1))
+      : 0;
+    const red = Math.round(255 + (28 - 255) * colorProgress);
+    const green = Math.round(255 + (166 - 255) * colorProgress);
+    const blue = Math.round(255 + (106 - 255) * colorProgress);
+
     flakes.forEach((flake, index) => {
       flake.y += flake.speed;
       flake.x += flake.drift + Math.sin(flake.y * 0.012) * 0.15;
@@ -60,7 +72,7 @@
 
       ctx.beginPath();
       ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255,255,255,${flake.opacity})`;
+      ctx.fillStyle = `rgba(${red},${green},${blue},${flake.opacity})`;
       ctx.fill();
     });
 

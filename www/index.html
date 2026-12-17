@@ -64,14 +64,39 @@
 
 <div id="opening" class="christmas-theme" role="status" aria-label="Cargando Digital Knight">
 
+    <div id="opening-campaign-background" aria-hidden="true"></div>
+
     <canvas id="snow"></canvas>
 
-    <img id="logo-opening"
-         src="new-logo-2026.png" alt="Digital Knight">
+    <div id="opening-brand">
+        <div class="opening-logo-slot">
+            <img id="logo-opening"
+                 src="new-logo-2026.png" alt="Digital Knight">
 
-    <div id="loader-opening" aria-label="Cargando"></div>
+            <img id="logo-opening-doomsday"
+                 data-src="https://image.tmdb.org/t/p/original/ggTGX5lMwzoSbm2WmlAFBK0EQdO.png"
+                 alt="Avengers: Doomsday" aria-hidden="true">
+        </div>
+
+        <div id="loader-opening" aria-label="Cargando"></div>
+    </div>
 
 </div>
+
+<script>
+(() => {
+    // Campaña temporal: 17–24 de diciembre de 2026 (UTC).
+    const startsAt = Date.parse("2026-12-17T00:00:00Z");
+    const endsAt = Date.parse("2026-12-24T00:00:00Z");
+    const opening = document.getElementById("opening");
+
+    if (opening && Date.now() >= startsAt && Date.now() < endsAt) {
+        opening.classList.add("doomsday-theme");
+        const campaignLogo = document.getElementById("logo-opening-doomsday");
+        campaignLogo.src = campaignLogo.dataset.src;
+    }
+})();
+</script>
 
 <script src="christmas-snow.js"></script>
 
@@ -82,7 +107,7 @@ import { supabase } from './js/supabaseClient.js';
 window.addEventListener('load', async () => {
 
     await new Promise(resolve =>
-        setTimeout(resolve, 5500)
+        setTimeout(resolve, document.getElementById("opening")?.classList.contains("doomsday-theme") ? 18000 : 5500)
     );
 
     let target = "login.html";

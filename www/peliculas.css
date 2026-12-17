@@ -2038,3 +2038,130 @@ z-index: 600000;
     margin-bottom: -25px;
   }
 }
+
+/* Carrusel accesible para las recomendaciones en landscape, PC/TV y fullscreen. */
+.sugerencias-section.sugerencias-carousel-active {
+  position: relative;
+}
+
+.sugerencias-section.sugerencias-carousel-active .sugerencias-grid {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: clamp(16px, 2vw, 32px) !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  padding: 8px 2px 18px !important;
+  margin-bottom: 60px !important;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  scrollbar-width: none;
+}
+
+.sugerencias-section.sugerencias-carousel-active .sugerencias-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.sugerencias-section.sugerencias-carousel-active .sugerencia-item {
+  flex: 0 0 clamp(160px, 20vw, 260px) !important;
+  width: clamp(160px, 20vw, 260px) !important;
+  scroll-snap-align: start;
+}
+
+.sugerencias-section.sugerencias-carousel-active .sugerencias-grid a img {
+  width: 100% !important;
+  max-width: 100%;
+  aspect-ratio: 2 / 3 !important;
+  object-fit: cover !important;
+}
+
+.sugerencias-carousel-arrow {
+  position: absolute;
+  z-index: 5;
+  top: 58%;
+  display: none;
+  width: clamp(42px, 4vw, 60px);
+  height: clamp(58px, 6vw, 82px);
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.76);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+}
+
+.sugerencias-carousel-arrow.is-visible {
+  display: flex;
+}
+
+.sugerencias-carousel-arrow:hover:not(:disabled) {
+  background: rgba(35, 35, 35, 0.96);
+  transform: translateY(-50%) scale(1.05);
+}
+
+.sugerencias-carousel-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.sugerencias-carousel-arrow .material-icons {
+  font-size: clamp(30px, 3vw, 42px);
+}
+
+.sugerencias-carousel-arrow--prev {
+  left: 8px;
+}
+
+.sugerencias-carousel-arrow--next {
+  right: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sugerencias-section.sugerencias-carousel-active .sugerencias-grid {
+    scroll-behavior: auto;
+  }
+}
+
+/* En vertical siempre conservar la cuadrícula compacta original del teléfono. */
+@media (orientation: portrait) {
+  .sugerencias-section.sugerencias-carousel-active .sugerencias-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    flex-wrap: initial !important;
+    gap: 1rem !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin-bottom: 70px !important;
+    scroll-snap-type: none !important;
+  }
+
+  .sugerencias-section.sugerencias-carousel-active .sugerencia-item {
+    flex: initial !important;
+    width: 100% !important;
+  }
+
+  .sugerencias-carousel-arrow {
+    display: none !important;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .sugerencias-section .sugerencias-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 16px;
+    margin-bottom: 0;
+  }
+
+  .sugerencias-section .sugerencia-item img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+  }
+}
