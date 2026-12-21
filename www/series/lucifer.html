@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+
+
+  <title>Lucifer</title>
+  <script src="../loader.min.js"></script>
+  <meta name="theme-color" content="#01011d">
+  <meta name="background-color" content="#01011d">
+<meta name="msapplication-navbutton-color" content="#01011d">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#01011d" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="" id="ogTitle">
+<meta property="og:description" content="" id="ogDesc">
+<meta property="og:image" content="" id="ogImage">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="" id="ogUrl">
+<meta property="og:type" content="video.movie">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="" id="twTitle">
+<meta name="twitter:description" content="" id="twDesc">
+<meta name="twitter:image" content="" id="twImage">
+
+
+  <script disable-devtool-auto src="https://cdn.jsdelivr.net/npm/disable-devtool@latest"></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons"> 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-ChzD5StK818vBAQZL5n94vJUmJl+jz1Ro8AiyOsd0GWIT6saFOY+zG+VVM/LMxltwGPplT7tI9On7kVCXkmVc=" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined">
+   <link rel="icon" type="image/png" sizes="32x32" href="../logo-2025.png">
+    <link rel="manifest" href="../manifest.json">
+   <link href="https://vjs.zencdn.net/8.5.2/video-js.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="../anime.css">
+  <style>
+   
+
+.cover {
+  position: relative;
+  width: 100%;
+  background: url("https://image.tmdb.org/t/p/original/c89ecNYaWhFpsaWKrYl07W6CGzL.jpg") no-repeat center top;
+  background-size: contain;
+  background-position: center top;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.cover::before,
+.cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+
+
+.cover-landscape {
+  position: absolute;
+  inset: 0;
+  background: url("https://image.tmdb.org/t/p/original/zXcGhteIjRH2qjOpwYgLSpVri8P.jpg") no-repeat center top;
+  background-size: cover;
+  z-index: 0; /* <- Esto es clave para que se vea debajo del contenido, pero por encima del fondo negro */
+  display: none;
+}
+
+.cover::backdrop,
+.cover-landscape::backdrop {
+  transition: none;
+}
+
+.cover::before,
+.cover::after,
+.cover-landscape::before,
+.cover-landscape::after {
+  transition: none; /* No tocamos tus gradientes */
+}
+
+.cover-image-overlay,
+.cover-landscape-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  transition: background 0.4s ease;
+  z-index: 0.5; /* justo encima del fondo, pero debajo de contenido y gradientes */
+  pointer-events: none;
+}
+
+
+
+
+
+/* Ocultar sombras en landscape */
+@media screen and (orientation: landscape) {
+  .cover::before,
+  .cover::after {
+    display: none;
+  }
+
+  .cover-landscape {
+    display: block;
+  }
+}
+
+.cover-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Mostrar landscape solo en modo horizontal */
+@media screen and (orientation: landscape) {
+  .cover {
+    background: none;
+  }
+
+  .cover-landscape {
+    display: block;
+  }
+}
+
+
+.cover-content img.logo {
+    width: 220px;
+    margin-bottom: 10px;
+  }
+
+  @media (orientation: landscape) {
+    
+  
+    .cover-content img.logo {
+      width: 120px;
+      margin: 0 0 0.5rem 0;
+    }
+  
+    
+  }
+  
+  
+  @media (min-width: 1200px) {
+    .cover-content img.logo {
+      margin-top: 300px;
+      width: 320px;
+      margin-bottom: 0px;
+    }
+  
+    
+  }
+
+    </style>
+</head>
+<body class="page-loading"
+      oncontextmenu="return false"
+      ondragstart="return false"
+      onselectstart="return false">
+  <div class="custom-top-bar">
+    <button onclick="window.history.back()">
+      <span class="material-icons">arrow_back</span>
+    </button>
+    <button onclick="location.reload()">
+      <span class="material-icons">refresh</span>
+    </button>
+  </div>
+    <header id="header">
+        <a href="javascript:history.back();" id="back-link" class="icon-link" tabindex="1">
+            <span class="material-icons">chevron_left</span>
+        </a>
+        <span id="page-title" class="page-title">Lucifer</span> <!-- Título oculto por defecto -->
+    </header>
+    <!-- Tabs para pantallas grandes -->
+<div class="tabs tabs-secondary">
+  <!-- Logo a la izquierda -->
+  <a href="../main.html">
+    <img src="https://od.lk/s/M18zMTIxODI5MjVf/Knight.png" width="150px" class="logo" />
+  </a>
+
+  <!-- Tabs centradas -->
+  <div class="tabs-wrapper">
+    <a href="../main.html#inicio" class="tab">Inicio</a>
+    <a href="../main.html#series" class="tab">Películas</a>
+    <a href="../main.html#peliculas" class="tab">Series</a>
+    <a href="../main.html#hbo" class="tab">Anime</a>
+    <a href="../main.html#documentales" class="tab">Familia</a>
+    <a href="../main.html#mi-lista" class="tab">Doramas</a>
+  </div>
+
+  <!-- Íconos a la derecha -->
+  <div class="icons">
+    <!-- FAVORITOS -->
+    <a href="../new favoritos 2025.html" class="header-only">
+      <span class="material-icons-outlined">bookmark_border</span>
+    </a>
+
+    <!-- BUSCAR -->
+    <a href="../New search page 2025.html" class="header-only">
+      <span class="material-icons-outlined">search</span>
+    </a>
+
+    <!-- PERFIL -->
+    <a href="../perfil digital Knight 2025.html" class="header-only">
+      <img src="https://od.lk/s/M18zMTIxOTE0Mjlf/logo%202025.png" alt="Perfil" class="profile-icon-footer" id="headerProfileIcon" />
+    </a>
+  </div>
+</div>
+
+<!-- COVER / PORTADA -->
+<div class="cover" id="cover">
+  <!-- FONDO LANDSCAPE SOLO PARA MODO HORIZONTAL -->
+  <div class="cover-landscape">
+    <div class="cover-landscape-image-overlay"></div> <!-- Overlay para imagen landscape -->
+    <div class="cover-landscape-shadow-left"></div>
+  </div>
+
+  <div class="cover-image-overlay"></div> <!-- Overlay para imagen portrait -->
+  
+  <div class="cover-content">
+    <img src="https://image.tmdb.org/t/p/original/vI2mH4P2qiaRD9cxPSBWyU7PawL.png" alt="Lucifer Logo "class="logo" oncontextmenu="return false" draggable="false">
+    <div class="meta">13+   6 temporadas   2016   Dob Lat</div>
+  
+      <button id="resumeButton" class="watch-button" onclick="playLastWatchedEpisode()" tabindex="3">
+        <span class="material-icons">play_arrow</span> Mira T1 E1
+      </button>
+  
+      <!-- NUEVO BLOQUE DE ICONOS -->
+      <div class="iconos">
+        <!-- Botón de Favoritos -->
+        <button id="favoritoBtn" data-identificador="Lucifer" onclick="toggleFavorito()">
+          <span id="favoritoIcon" class="material-icons-outlined">add</span>
+          <p id="favoritoText">Favoritos</p>
+        </button>
+  
+        <!-- Info oculta para localStorage -->
+        <div id="favoritoData" style="display: none;">
+          <img id="favoritoImagen" class="poster" src="https://image.tmdb.org/t/p/original/uwymBm7rszO0n82y8uVLZLDBGqp.jpg" alt="Poster de la Película">
+          <a id="favoritoEnlace" href="lucifer.html"></a>
+          <span id="nombre">Lucifer</span>
+      </div>
+  
+        <!-- Botón de Compartir -->
+        <div class="action-item" id="compartirBtn">
+          <span class="material-icons-outlined">share</span>
+          <p>Compartir</p>
+        </div>
+              </div>
+  
+      <div class="description">
+        La serie se centra en Lucifer (Tom Ellis) quien, aburrido e infeliz como el Señor del Infierno, dimite de su trono y abandona su reino para trasladarse a la ciudad de Los Angeles y abrir un lujoso pia...  </div>
+    </div>
+  </div>
+  
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('episodes')">Episodios</button>
+    <button class="tab" onclick="showTab('suggested')">Quizá también te guste</button>
+  </div>
+  
+  <div id="episodes" class="tab-content">
+    <div class="season-selector">
+      <select id="seasonSelect" onchange="renderEpisodes()"></select>
+    </div>
+    <div id="episodeList"></div>
+  </div>
+  
+  <div id="suggested" class="tab-content" style="display: none;">
+    <div class="suggested-grid">
+
+      <div class="suggested-item">
+        <a href="los-originales.html">
+          <img src="https://image.tmdb.org/t/p/w300/skerTaHjg2cJhxrxybCcVE7Pgcf.jpg" alt="Los Originales" oncontextmenu="return false" draggable="false">
+        </a>
+        <div class="suggested-info">
+          <div class="title">Los Originales</div>
+          <div class="meta-row">
+            <span class="meta">Dob | Lat</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="suggested-item">
+        <a href="el-legado.html">
+          <img src="https://image.tmdb.org/t/p/w300/qTZIgXrBKURBK1KrsT7fe3qwtl9.jpg" alt="El Legado" oncontextmenu="return false" draggable="false">
+        </a>
+        <div class="suggested-info">
+          <div class="title">El Legado</div>
+          <div class="meta-row">
+            <span class="meta">Dob | Lat</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="suggested-item">
+        <a href="lobo-adolescente.html">
+          <img src="https://image.tmdb.org/t/p/w300/ycj1ReH56364LiubRLLS4mY7hJw.jpg" alt="Lobo Adolescente" oncontextmenu="return false" draggable="false">
+        </a>
+        <div class="suggested-info">
+          <div class="title">Lobo Adolescente</div>
+          <div class="meta-row">
+            <span class="meta">Dob | Lat</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="suggested-item">
+        <a href="lindas-mentirosas.html">
+          <img src="https://image.tmdb.org/t/p/w300/kyuBJq4XFaxP2Y83ibnoNvC2ZIL.jpg" alt="Lindas Mentirosas" oncontextmenu="return false" draggable="false">
+        </a>
+        <div class="suggested-info">
+          <div class="title">Lindas Mentirosas</div>
+          <div class="meta-row">
+            <span class="meta">Dob | Lat</span>
+          </div>
+        </div>
+      </div>      
+    
+    </div>
+    
+    
+  </div>
+    
+
+  
+  <!-- OVERLAY -->
+<div id="menuOverlay" class="menu-overlay hidden" onclick="closeSeasonMenu()"></div>
+
+<!-- MENÚ DESLIZANTE DE TEMPORADAS -->
+<div id="seasonMenu" class="season-menu hidden">
+  <div class="season-menu-header">
+    <div class="menu-drag-indicator"></div>
+  </div>
+  <div id="seasonOptions"></div>
+</div>
+
+  
+  
+<!-- PLAYER -->
+<div class="player" id="player">
+  <video playsinline webkit-playsinline
+    id="video"
+    class="video-js vjs-default-skin"
+    preload="auto"
+    width="100%"
+    height="100%"
+    poster="https://wallpapercave.com/wp/wp5415042.jpg"
+    data-setup='{"controls": false, "autoplay": false, "preload": "auto"}'>
+    <source id="videoSource" src="https://od.lk/s/M18zNDE5MTAwMjRfUlB6OGs/Lucifer%20Temporada%201%20C%C3%A1pitulo%201.mp4" type="video/mp4" />
+  </video>
+
+  <!-- Loader -->
+  <div class="video-loader hidden" id="videoLoader">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Aspect Ratio Label -->
+  <div id="aspectLabel" style="
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.7);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 16px;
+    display: none;
+    z-index: 9999;
+  ">
+    cover
+  </div>
+
+ <div class="overlay-top" id="overlayTop"></div>
+<div class="overlay-bottom" id="overlayBottom"></div>
+
+    
+    <div class="overlay" id="overlay"></div>
+
+  <!-- Botón Omitir Intro -->
+  <div class="skip-intro hidden" id="skipIntroBtn" onclick="skipIntro()">
+    <span class="material-icons">fast_forward</span>
+    <span class="label">Omitir intro</span>
+  </div>
+
+  <!-- Botón Siguiente Episodio -->
+  <div class="next-episode hidden" id="nextEpisodeBtn" onclick="playNextEpisode()">
+    <div class="icon-container">
+      <svg class="circle-timer" viewBox="0 0 36 36">
+        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 1 1 0 31.831 a 15.9155 15.9155 0 1 1 0 -31.831"/>
+        <path class="circle-fill" id="circleProgress" stroke-dasharray="0, 100" d="M18 2.0845
+          a 15.9155 15.9155 0 1 1 0 31.831
+          a 15.9155 15.9155 0 1 1 0 -31.831"/>
+      </svg>
+      <span class="material-icons play-icon">play_arrow</span>
+    </div>
+    <span class="label" id="nextEpisodeLabel">Siguiente episodio</span>
+  </div>
+
+  <div class="controls" id="controls">
+    <div class="top-bar">
+      <div class="icon-btn material-icons" onclick="goBack()">chevron_left</div>
+  
+      <div style="display: flex; gap: 15px; align-items: center;">
+        <!-- 🌐 Botón de idioma con mini menú -->
+       <!-- <div class="icon-btn" id="langBtnWrapper" style="position:relative; display:flex; align-items:center; gap:5px;">
+          <span class="material-icons" id="langIcon">chat</span>
+  
+          <div id="langMenu" class="lang-menu">
+            <div class="lang-option" data-lang="latino">
+              <span class="check"></span> Latino
+            </div>
+            <div class="lang-option" data-lang="sub">
+              <span class="check"></span> Inglés (Subtítulos)
+            </div>
+            <button id="langConfirmBtn">Listo</button>
+          </div>
+        </div>-->
+        <!-- 🌐 Fin menú de idioma -->
+  
+        <div class="icon-btn material-icons" onclick="castCurrentVideo()">cast</div>
+        <div class="icon-btn material-icons" onclick="toggleAspectRatio()">aspect_ratio</div>
+      </div>
+    </div>
+
+    <div class="center-controls">
+      <button class="btn" onclick="skip(-10)">
+        <span class="material-icons">replay_10</span>
+      </button>
+      <button class="btn" id="playPauseBtn" onclick="togglePlay()">
+        <span class="material-icons">play_arrow</span>
+      </button>
+      <button class="btn" onclick="skip(10)">
+        <span class="material-icons">forward_10</span>
+      </button>
+    </div>
+
+    <div class="bottom-bar">
+      <div id="episodeHeader">
+        <div class="title">Lucifer</div>
+        <div class="subtitle" id="episodeSubtitle"></div>
+      </div>
+
+      <div class="progress-container">
+        <div class="buffer-bar" id="bufferBar"></div>
+        <input type="range" class="progress" id="progress" value="0" max="100">
+        <div class="time" id="duration">- 00:00</div>
+      </div>
+
+      <!-- 🚀 Botones Extra (Reiniciar / Siguiente Episodio) -->
+      <div class="extra-controls">
+        <button class="btn" onclick="restartVideo()">
+          <span class="material-icons">skip_previous</span>
+          <span class="label">Reiniciar</span>
+        </button>
+        <button class="btn" onclick="playNextEpisode()">
+          <span class="material-icons">skip_next</span>
+          <span class="label">Sig. Epi</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+  
+<footer class="footer">
+  <a href="../main.html" class="footer-icon" tabindex="14">
+      <span class="material-icons-outlined">home</span>
+      <span class="material-icons">home</span>
+  </a>
+  <a href="../new favoritos 2025.html" class="footer-icon" tabindex="15">
+      <span class="material-icons-outlined">bookmark_border</span>
+      <span class="material-icons">bookmark</span>
+  </a>
+  <a href="../downloads.html" class="footer-icon download-footer" tabindex="16">
+    <span class="material-icons-outlined">arrow_downward</span>
+    <span class="material-icons">arrow_downward</span>
+</a>
+    <a href="../New search page 2025.html" class="footer-icon" tabindex="17">
+        <span class="material-icons-outlined">search</span>
+        <span class="material-icons">search</span>
+    </a>
+</footer>
+
+  <script src="https://vjs.zencdn.net/8.5.2/video.min.js"></script>
+
+  <script src="../share.js"></script>
+
+<script>
+
+const seriesId = "lucifer-63174";
+window.seriesId = seriesId;
+
+// --- PLAYLIST ---
+// --- PLAYLIST ---
+window.playlist = [
+  {
+    "season": "Temporada 1",
+    "episodes": [
+  {
+    "title": "E1: Piloto",
+    "meta": "13+ · 43m · 2016",
+    "thumbnail": "https://image.tmdb.org/t/p/w300/uYSkeGzyZMWl7jSFiWuPhN54edb.jpg",
+    "videos": {
+      "latino": "https://od.lk/d/M18zNDE5MTAwMjRfUlB6OGs/Lucifer%20Temporada%201%20C%C3%A1pitulo%201.mp4",
+      "sub": ""
+    },
+    "downloadUrl": "https://od.lk/d/M18zNDE5MTAwMjRfUlB6OGs/Lucifer%20Temporada%201%20C%C3%A1pitulo%201.mp4",
+    "episodeCode": "T1 E1: Piloto",
+    "hiddenCode": "T1 E1",
+    "intro": { "start": 0, "end": 0 }
+  },
+  {
+    "title": "E2: Quieto, Lucifer. Buen diablo.",
+    "meta": "13+ · 42m · 2016",
+    "thumbnail": "https://image.tmdb.org/t/p/w300/vD4kugm8aVaxHQojb6afhQpB0w0.jpg",
+    "videos": {
+      "latino": "https://od.lk/d/M18zNDE5MTAzODhfdG9ZSDA/Lucifer%20Temporada%201%20C%C3%A1pitulo%202.mp4",
+      "sub": ""
+    },
+    "downloadUrl": "https://od.lk/d/M18zNDE5MTAzODhfdG9ZSDA/Lucifer%20Temporada%201%20C%C3%A1pitulo%202.mp4",
+    "episodeCode": "T1 E2: Quieto, Lucifer. Buen diablo.",
+    "hiddenCode": "T1 E2",
+    "intro": { "start": 0, "end": 0 }
+  },
+  {
+    "title": "E3: El presunto Príncipe de las Tinieblas",
+    "meta": "13+ · 41m · 2016",
+    "thumbnail": "https://image.tmdb.org/t/p/w300/eTRQGrNXhg3t1Z3dhNLOsGxomxm.jpg",
+    "videos": {
+      "latino": "https://od.lk/d/M18zNDE5MTAzODlfbUdkSTE/Lucifer%20Temporada%201%20C%C3%A1pitulo%203.mp4",
+      "sub": ""
+    },
+    "downloadUrl": "https://od.lk/d/M18zNDE5MTAzODlfbUdkSTE/Lucifer%20Temporada%201%20C%C3%A1pitulo%203.mp4",
+    "episodeCode": "T1 E3: El presunto Príncipe de las Tinieblas",
+    "hiddenCode": "T1 E3",
+    "intro": { "start": 0, "end": 0 }
+  },
+  {
+    "title": "E4: Cosas de hombres",
+    "meta": "13+ · 40m · 2016",
+    "thumbnail": "https://image.tmdb.org/t/p/w300/jT6UcjnRP1MH8zUf0zL7NFGqhNQ.jpg",
+    "videos": {
+      "latino": "https://od.lk/d/M18zNDE5MTAzOTFfbkQxcmE/Lucifer%20Temporada%201%20C%C3%A1pitulo%204.mp4",
+      "sub": ""
+    },
+    "downloadUrl": "https://od.lk/d/M18zNDE5MTAzOTFfbkQxcmE/Lucifer%20Temporada%201%20C%C3%A1pitulo%204.mp4",
+    "episodeCode": "T1 E4: Cosas de hombres",
+    "hiddenCode": "T1 E4",
+    "intro": { "start": 0, "end": 0 }
+  },
+  {
+    "title": "E5: Lindos zapatos",
+    "meta": "13+ · 42m · 2016",
+    "thumbnail": "https://image.tmdb.org/t/p/w300/nrRGeYit3Tvr2NocDmKEA5bH9sz.jpg",
+    "videos": {
+      "latino": "https://od.lk/d/M18zNDE5MTAzOTNfejNRMmg/Lucifer%20Temporada%201%20C%C3%A1pitulo%205.mp4",
+      "sub": ""
+    },
+    "downloadUrl": "https://od.lk/d/M18zNDE5MTAzOTNfejNRMmg/Lucifer%20Temporada%201%20C%C3%A1pitulo%205.mp4",
+    "episodeCode": "T1 E5: Lindos zapatos",
+    "hiddenCode": "T1 E5",
+    "intro": { "start": 0, "end": 0 }
+  },
+  {
+    "title": "E6: Hijo favorito",
+    "meta": "13+ · 42m · 2016",
+    "thumbnail": "https://image.tmdb.org/t/p/w300/iCPIYG06s4rEUAffTI7D1xuVPvy.jpg",
+    "videos": {
+      "latino": "https://od.lk/d/M18zNDE5MTAzOTZfMmU5TWw/Lucifer%20Temporada%201%20C%C3%A1pitulo%206.mp4",
+      "sub": ""
+    },
+    "downloadUrl": "https://od.lk/d/M18zNDE5MTAzOTZfMmU5TWw/Lucifer%20Temporada%201%20C%C3%A1pitulo%206.mp4",
+    "episodeCode": "T1 E6: Hijo favorito",
+    "hiddenCode": "T1 E6",
+    "intro": { "start": 0, "end": 0 }
+  },
+  {
+    "title": "E7: Compañero alado",
+    "meta": "13+ · 42m · 2016",
+    "thumbnail": "https://image.tmdb.org/t/p/w300/3QkYv78ZlxYf54sLO71xYnoqzMr.jpg",
+    "videos": {
+      "latino": "https://od.lk/d/M18zNDE5MTAzOTdfdTNzenY/Lucifer%20Temporada%201%20C%C3%A1pitulo%207.mp4",
+      "sub": ""
+    },
+    "downloadUrl": "https://od.lk/d/M18zNDE5MTAzOTdfdTNzenY/Lucifer%20Temporada%201%20C%C3%A1pitulo%207.mp4",
+    "episodeCode": "T1 E7: Compañero alado",
+    "hiddenCode": "T1 E7",
+    "intro": { "start": 0, "end": 0 }
+  },
+  {
+    "title": "E8: ¿Et tu, doctor?",
+    "meta": "13+ · 41m · 2016",
+    "thumbnail": "https://image.tmdb.org/t/p/w300/kCvPxVQ0OLyQG7VwPOzHTHGsbKV.jpg",
+    "videos": {
+      "latino": "https://od.lk/d/M18zNDE5MTAzOThfbTBlbkI/Lucifer%20Temporada%201%20C%C3%A1pitulo%208_1.mp4",
+      "sub": ""
+    },
+    "downloadUrl": "https://od.lk/d/M18zNDE5MTAzOThfbTBlbkI/Lucifer%20Temporada%201%20C%C3%A1pitulo%208_1.mp4",
+    "episodeCode": "T1 E8: ¿Et tu, doctor?",
+    "hiddenCode": "T1 E8",
+    "intro": { "start": 0, "end": 0 }
+  },
+  {
+    "title": "E9: Un padre entra a un bar",
+    "meta": "13+ · 41m · 2016",
+    "thumbnail": "https://image.tmdb.org/t/p/w300/guWoA5SLNMVMo6J3vaZSMIEGyXh.jpg",
+    "videos": {
+      "latino": "https://od.lk/d/M18zNDE5MTA0MDBfRTc5akQ/Lucifer%20Temporada%201%20C%C3%A1pitulo%209.mp4",
+      "sub": ""
+    },
+    "downloadUrl": "https://od.lk/d/M18zNDE5MTA0MDBfRTc5akQ/Lucifer%20Temporada%201%20C%C3%A1pitulo%209.mp4",
+    "episodeCode": "T1 E9: Un padre entra a un bar",
+    "hiddenCode": "T1 E9",
+    "intro": { "start": 0, "end": 0 }
+  },
+  {
+    "title": "E10: Papi",
+    "meta": "13+ · 42m · 2016",
+    "thumbnail": "https://image.tmdb.org/t/p/w300/aqCLf3sbEvGQfLlKg1cYccu1hYK.jpg",
+    "videos": {
+      "latino": "https://od.lk/d/M18zNDE5MTAwNDBfUG5iRUc/Lucifer%20Temporada%201%20C%C3%A1pitulo%2010.mp4",
+      "sub": ""
+    },
+    "downloadUrl": "https://od.lk/d/M18zNDE5MTAwNDBfUG5iRUc/Lucifer%20Temporada%201%20C%C3%A1pitulo%2010.mp4",
+    "episodeCode": "T1 E10: Papi",
+    "hiddenCode": "T1 E10",
+    "intro": { "start": 0, "end": 0 }
+  },
+  {
+    "title": "E11: San Lucifer",
+    "meta": "13+ · 42m · 2016",
+    "thumbnail": "https://image.tmdb.org/t/p/w300/m0EeNM6XyMb2gMKF1b6vyFoaTND.jpg",
+    "videos": {
+      "latino": "https://od.lk/d/M18zNDE5MTAyMjJfQTdMR1E/Lucifer%20Temporada%201%20C%C3%A1pitulo%2011.mp4",
+      "sub": ""
+    },
+    "downloadUrl": "https://od.lk/d/M18zNDE5MTAyMjJfQTdMR1E/Lucifer%20Temporada%201%20C%C3%A1pitulo%2011.mp4",
+    "episodeCode": "T1 E11: San Lucifer",
+    "hiddenCode": "T1 E11",
+    "intro": { "start": 0, "end": 0 }
+  },
+  {
+    "title": "E12: #EquipoLucifer",
+    "meta": "13+ · 42m · 2016",
+    "thumbnail": "https://image.tmdb.org/t/p/w300/jycEjP6R7cd23FasOdNp61d8Xk1.jpg",
+    "videos": {
+      "latino": "https://od.lk/d/M18zNDE5MTAzODVfOFhzZEo/Lucifer%20Temporada%201%20C%C3%A1pitulo%2012_5.mp4",
+      "sub": ""
+    },
+    "downloadUrl": "https://od.lk/d/M18zNDE5MTAzODVfOFhzZEo/Lucifer%20Temporada%201%20C%C3%A1pitulo%2012_5.mp4",
+    "episodeCode": "T1 E12: #EquipoLucifer",
+    "hiddenCode": "T1 E12",
+    "intro": { "start": 0, "end": 0 }
+  },
+  {
+    "title": "E13: Regrésame al Infierno",
+    "meta": "13+ · 42m · 2016",
+    "thumbnail": "https://image.tmdb.org/t/p/w300/fUOlgpJgR9GBHBvLqad0zZUk0aO.jpg",
+    "videos": {
+      "latino": "https://od.lk/d/M18zNDE5MTAzODdfdmZFenc/Lucifer%20Temporada%201%20C%C3%A1pitulo%2013.mp4",
+      "sub": ""
+    },
+    "downloadUrl": "https://od.lk/d/M18zNDE5MTAzODdfdmZFenc/Lucifer%20Temporada%201%20C%C3%A1pitulo%2013.mp4",
+    "episodeCode": "T1 E13: Regrésame al Infierno",
+    "hiddenCode": "T1 E13",
+    "intro": { "start": 0, "end": 0 }
+  }
+]
+  },
+  {
+    "season": "Temporada 2",
+    "episodes": [
+      {
+        "title": "E1: Todo resulta bien para Lucifer",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/lYFabsw3SBbrWfKGWoKEaHTZ3JF.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T2 E1: Todo resulta bien para Lucifer",
+        "hiddenCode": "T2 E1",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E2: Engaña engañadora, dijo la gran zorra infame",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/v6viaCxUbYLqUmBLnTJK56Unpms.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T2 E2: Engaña engañadora, dijo la gran zorra infame",
+        "hiddenCode": "T2 E2",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E3: Devorador de pecados",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/hIGTO4fmJPD1z6scsKrQ4ItwMXL.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T2 E3: Devorador de pecados",
+        "hiddenCode": "T2 E3",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E4: Las señoritas se van",
+        "meta": "13+ · 40m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/c7ZzRki57zGk1uA6bYA96nnffkw.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T2 E4: Las señoritas se van",
+        "hiddenCode": "T2 E4",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E5: El Exterminador",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/6ljSoSp9ImsczGvtepnBpjlRAKq.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T2 E5: El Exterminador",
+        "hiddenCode": "T2 E5",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E6: Monstruo",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/6DD0lTpO4KP8A8J6VBGamcym4i8.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T2 E6: Monstruo",
+        "hiddenCode": "T2 E6",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E7: Mi adorada hija",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/8BdK5HFFv627REaT0EAaP0s5lH5.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T2 E7: Mi adorada hija",
+        "hiddenCode": "T2 E7",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E8: Al filo de la navaja",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/9DQESENeZ0S9ZUMBQIEh9hCDlMU.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T2 E8: Al filo de la navaja",
+        "hiddenCode": "T2 E8",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E9: Rompehogares",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/80CKoa5pB2sgCacDudK1I3OvEEs.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T2 E9: Rompehogares",
+        "hiddenCode": "T2 E9",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E10: Maldito criminal",
+        "meta": "13+ · 43m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/p5pXS66qptzWwUUo80NXZyH1PVw.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T2 E10: Maldito criminal",
+        "hiddenCode": "T2 E10",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E11: La azafata interrumpiendo",
+        "meta": "13+ · 43m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/gYxxRr8GLKlmn9ICBQ9MdW3TUsy.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T2 E11: La azafata interrumpiendo",
+        "hiddenCode": "T2 E11",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E12: Las agarraderas del amor",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/raqY9j057YfyLq58u1gJURGd9K0.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T2 E12: Las agarraderas del amor",
+        "hiddenCode": "T2 E12",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E13: Un buen día para morir",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/i2C27CFN1WzuGBCTmFo19fweiST.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T2 E13: Un buen día para morir",
+        "hiddenCode": "T2 E13",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E14: Dulce Estrella de la Mañana",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/bwdVJBEzCfL2MFoixPy9gKXob0f.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T2 E14: Dulce Estrella de la Mañana",
+        "hiddenCode": "T2 E14",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E15: Parásito abominable",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/hepWWJSwEGv3OtjkKEPd9CC1U8T.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T2 E15: Parásito abominable",
+        "hiddenCode": "T2 E15",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E16: Dios Johnson",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/mugH9bd2QiclxwSwkA5uaUsdutJ.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T2 E16: Dios Johnson",
+        "hiddenCode": "T2 E16",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E17: Simpatía por la diosa",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/pShv1t2WbziDPmRfVDs2Qicc61p.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T2 E17: Simpatía por la diosa",
+        "hiddenCode": "T2 E17",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E18: El bueno, el malo y el crujiente",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/ndpTp1akAYGkJ7ZqGKQ6Ns6IRtj.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T2 E18: El bueno, el malo y el crujiente",
+        "hiddenCode": "T2 E18",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      }
+    ]
+  },
+  {
+    "season": "Temporada 3",
+    "episodes": [
+      {
+        "title": "E1: Han vuelto, ¿cierto?",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/sYdotmAglkEL7y1NqVmJLxjWn8J.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E1: Han vuelto, ¿cierto?",
+        "hiddenCode": "T3 E1",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E2: El que tiene la pequeña zanahoria",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/zUCFRdUtF8cSPvZBcV1lj2DSAyb.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E2: El que tiene la pequeña zanahoria",
+        "hiddenCode": "T3 E2",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E3: Señor y señora Mazikeen Smith",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/rOFqOxxLtumBpwHJBN3wG0X8CKc.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E3: Señor y señora Mazikeen Smith",
+        "hiddenCode": "T3 E3",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E4: ¿Qué haría Lucifer?",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/75ibCXvPllicf80JEXWMvZmseJM.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E4: ¿Qué haría Lucifer?",
+        "hiddenCode": "T3 E4",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E5: Bienvenida, Charlotte Richards",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/zV0XERJbmKbsI68RoURnzfV1btj.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E5: Bienvenida, Charlotte Richards",
+        "hiddenCode": "T3 E5",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E6: Las Vegas con un poco de dulce",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/5HToR937sgQy1qi0GNlO8Igu6sY.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E6: Las Vegas con un poco de dulce",
+        "hiddenCode": "T3 E6",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E7: Extraoficialmente",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/nhOIE0oMogNVxeB9RwDwPv8C9CD.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E7: Extraoficialmente",
+        "hiddenCode": "T3 E7",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E8: Chloe se hace Lucifer",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/iI374DAQ04zFIcX2xMzClp89i5T.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E8: Chloe se hace Lucifer",
+        "hiddenCode": "T3 E8",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E9: El hombre del pecado",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/zdwnu9GR87wc59FxbCFlEDcsVBa.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E9: El hombre del pecado",
+        "hiddenCode": "T3 E9",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E10: El lugar del pecado",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/j6vGdven74cWqzJ9tbqeWBPFtjV.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E10: El lugar del pecado",
+        "hiddenCode": "T3 E10",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E11: ¿Ciudad de ángeles?",
+        "meta": "13+ · 41m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/9S1rOwsubTJqDxyoJanKHqTPQ90.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E11: ¿Ciudad de ángeles?",
+        "hiddenCode": "T3 E11",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E12: Todo por ella",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/wYwcsYwKHF0lxiyQVlpkqO4nC7m.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E12: Todo por ella",
+        "hiddenCode": "T3 E12",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E13: Hasta que la muerte nos parta",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/9WphAxgUrS4sSuUmE7xUjACsHzx.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E13: Hasta que la muerte nos parta",
+        "hiddenCode": "T3 E13",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E14: La responsabilidad de mi hermano",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/qPXEQdKYevt2JlQRI6OmjpCYn1d.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E14: La responsabilidad de mi hermano",
+        "hiddenCode": "T3 E14",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E15: Tonterías de preparatoria",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/z80Zc1ju8o8PjAWlKVFfYCO6VUt.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E15: Tonterías de preparatoria",
+        "hiddenCode": "T3 E15",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E16: Conejillo de indias del infierno",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/3pjCT2LKcM1LAdeIGYmFffyobcy.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E16: Conejillo de indias del infierno",
+        "hiddenCode": "T3 E16",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E17: ¡Dejemos que la boba cante!",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/8wWt2usKxb4e5QWMAwDoSQJnim0.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E17: ¡Dejemos que la boba cante!",
+        "hiddenCode": "T3 E17",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E18: El último corazón roto",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/nNKFX4ffK5mUBkAvRbHvElFx82e.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E18: El último corazón roto",
+        "hiddenCode": "T3 E18",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E19: Naranja es la nueva Maze",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/vZzsNxVAZ2dZ2Kh1mGctYg2nzuC.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E19: Naranja es la nueva Maze",
+        "hiddenCode": "T3 E19",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E20: El ángel de San Bernardino",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/wsJ5txWNC2ckOO7rcvWF5snPbzj.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E20: El ángel de San Bernardino",
+        "hiddenCode": "T3 E20",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E21: Lo que Pierce haga lo puedo mejorar",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/v9emWkvbGH3ROkxql3iGaGn9NJ9.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E21: Lo que Pierce haga lo puedo mejorar",
+        "hiddenCode": "T3 E21",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E22: Manos a la obra, Decker",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/uOP7CZtZ4hstFkM4MNsAhtbwbcL.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E22: Manos a la obra, Decker",
+        "hiddenCode": "T3 E22",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E23: Decker por excelencia",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/hJoaS86B41BTFnM5tZBvcGWwY8k.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E23: Decker por excelencia",
+        "hiddenCode": "T3 E23",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E24: Un diablo de palabra",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/cjyEioU8dv85ltpkfKbHLTw54Z5.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E24: Un diablo de palabra",
+        "hiddenCode": "T3 E24",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E25: ¡Bu! Normal",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/8pgQgnLYwV6JqCbhjXItjx2YsoY.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E25: ¡Bu! Normal",
+        "hiddenCode": "T3 E25",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E26: Érase una vez",
+        "meta": "13+ · 42m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/vjUBs9W4xJa7sAWHsKmXQK7ajR3.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E26: Érase una vez",
+        "hiddenCode": "T3 E26",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      }
+    ]
+  },
+  {
+    "season": "Temporada 4",
+    "episodes": [
+      {
+        "title": "E1: Todo está bien",
+        "meta": "13+ · 48m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/7pRhPXdnxD0MmEgZEuS0Vq8Ui.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E1: Todo está bien",
+        "hiddenCode": "T4 E1",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E2: Alguien ha estado leyendo el Infierno de Dante",
+        "meta": "13+ · 49m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/ui2aGAxu1T9eiE3BgNL2FsGAnMz.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E2: Alguien ha estado leyendo el Infierno de Dante",
+        "hiddenCode": "T4 E2",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E3: Hombres de poca fe, padre",
+        "meta": "13+ · 49m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/zxYiZtBYODIkRbXxwktnd1yYO42.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E3: Hombres de poca fe, padre",
+        "hiddenCode": "T4 E3",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E4: Todo por Eva",
+        "meta": "13+ · 48m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/3r8wD29L897ONeP3115bDoqM8mD.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E4: Todo por Eva",
+        "hiddenCode": "T4 E4",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E5: Con fecha de expiración",
+        "meta": "13+ · 50m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/qerclZBaBKgRxrI5PFNdScVjNpN.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E5: Con fecha de expiración",
+        "hiddenCode": "T4 E5",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E6: Des-vestido para la orgía",
+        "meta": "13+ · 50m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/2mfCfDKVrWHVoLQl9iW1XPB3jNj.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E6: Des-vestido para la orgía",
+        "hiddenCode": "T4 E6",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E7: Diablo es el que hace diabluras",
+        "meta": "13+ · 48m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/z6wi7v2fvJ4ta76jLoVvr7Ipp3Y.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E7: Diablo es el que hace diabluras",
+        "hiddenCode": "T4 E7",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E8: El peor novio",
+        "meta": "13+ · 51m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/enVzrP8xS7VR6wulO9dMi1y48xj.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E8: El peor novio",
+        "hiddenCode": "T4 E8",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E9: Salvar a Lucifer",
+        "meta": "13+ · 50m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/dWlZXfWtsBvligwEFQEfuBwtMZJ.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E9: Salvar a Lucifer",
+        "hiddenCode": "T4 E9",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E10: ¿Quién es el nuevo rey del infierno?",
+        "meta": "13+ · 55m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/wyipOHD8GRrVK3ECP4GiN9anvm5.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E10: ¿Quién es el nuevo rey del infierno?",
+        "hiddenCode": "T4 E10",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      }
+    ]
+  },
+  {
+    "season": "Temporada 5",
+    "episodes": [
+      {
+        "title": "E1: El príncipe triste",
+        "meta": "13+ · 51m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/zJ0nWGmE1V0IDSkf5g6lHod70Kp.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E1: El príncipe triste",
+        "hiddenCode": "T5 E1",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E2: ¡Lucifer, Lucifer, Lucifer!",
+        "meta": "13+ · 57m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/36jxPTPsSVCb8QE4EjsvcTbh9EM.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E2: ¡Lucifer, Lucifer, Lucifer!",
+        "hiddenCode": "T5 E2",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E3: ¡Diablo!",
+        "meta": "13+ · 54m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/8izRMd71zHs8YZ9kLL6etcngVBa.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E3: ¡Diablo!",
+        "hiddenCode": "T5 E3",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E4: Una historia en clave noir",
+        "meta": "13+ · 55m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/1KP5Qih9nYr6AyS9MW2jNHs2upo.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E4: Una historia en clave noir",
+        "hiddenCode": "T5 E4",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E5: Detective Amenadiel",
+        "meta": "13+ · 55m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/sx1T4Ffy5oOPuhm8SWjdf5pwIdU.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E5: Detective Amenadiel",
+        "hiddenCode": "T5 E5",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E6: Carnal",
+        "meta": "13+ · 56m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/oyJT80aYaFcw51mFoBGPLsO3kmH.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E6: Carnal",
+        "hiddenCode": "T5 E6",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E7: Aprender a compartir",
+        "meta": "13+ · 55m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/xWwIxkEJzp2LTuzDrUeb58doJ9Z.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E7: Aprender a compartir",
+        "hiddenCode": "T5 E7",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E8: El gemelo maldito",
+        "meta": "13+ · 61m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/w1fVmFBTVhLkHXPD75I7FGtBzvk.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E8: El gemelo maldito",
+        "hiddenCode": "T5 E8",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E9: Cena en familia",
+        "meta": "13+ · 55m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/4a67PgogvISjKhk0GBdUPdjsG5F.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E9: Cena en familia",
+        "hiddenCode": "T5 E9",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E10: Karaoke celestial",
+        "meta": "13+ · 60m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/zuQ0L3AJXhYARINQNH5guw9bPlb.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E10: Karaoke celestial",
+        "hiddenCode": "T5 E10",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E11: ¡Por Dios!",
+        "meta": "13+ · 53m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/e9o0leEZr3ecgkAAG9vlZyE841s.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E11: ¡Por Dios!",
+        "hiddenCode": "T5 E11",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E12: Daniel Espinoza, desnudo y aterrado",
+        "meta": "13+ · 58m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/lX691pQodkaaXvQMNTDqg82pueS.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E12: Daniel Espinoza, desnudo y aterrado",
+        "hiddenCode": "T5 E12",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E13: Vigilancia inofensiva",
+        "meta": "13+ · 60m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/cCPB9cF3kXteZNBeLCiQPNharF0.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E13: Vigilancia inofensiva",
+        "hiddenCode": "T5 E13",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E14: Nada es eterno",
+        "meta": "13+ · 59m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/i3KtfO6fp5NRU0EDFwzHaW6pckg.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E14: Nada es eterno",
+        "hiddenCode": "T5 E14",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E15: ¿Así se termina todo?",
+        "meta": "13+ · 62m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/gHhtRr5Dkx8Wm0sIDo0awrflkJW.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E15: ¿Así se termina todo?",
+        "hiddenCode": "T5 E15",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E16: Un posible final feliz",
+        "meta": "13+ · 53m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/gRbSqTz5tPaEGKyQZjbz3DPGUYm.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E16: Un posible final feliz",
+        "hiddenCode": "T5 E16",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      }
+    ]
+  },
+  {
+    "season": "Temporada 6",
+    "episodes": [
+      {
+        "title": "E1: Nada nunca cambia aquí",
+        "meta": "13+ · 48m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/uSDvwRKeEyp7MKR1XguBpOVtooO.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E1: Nada nunca cambia aquí",
+        "hiddenCode": "T6 E1",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E2: Muchos traumas",
+        "meta": "13+ · 55m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/bDVBMyypdiYEM6ZGsLhUAhFpVV5.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E2: Muchos traumas",
+        "hiddenCode": "T6 E2",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E3: ¡Yabadabadú, sí!",
+        "meta": "13+ · 45m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/bbL2dmQdq8vzOOj14k2Ef31y9JX.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E3: ¡Yabadabadú, sí!",
+        "hiddenCode": "T6 E3",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E4: Adivina quién es tu papi",
+        "meta": "13+ · 44m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/5t0gk4Fg7fg9FZQF57cfULdDNJY.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E4: Adivina quién es tu papi",
+        "hiddenCode": "T6 E4",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E5: El asesinato de Lucifer Estrella de la Mañana",
+        "meta": "13+ · 47m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/k7H2nMGCtxy0HpoODI5mTIhSW6v.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E5: El asesinato de Lucifer Estrella de la Mañana",
+        "hiddenCode": "T6 E5",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E6: Te vas a ensuciar mucho más que eso",
+        "meta": "13+ · 54m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/hDxtnWhoAtkqNaE2VRn9ssHXf4D.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E6: Te vas a ensuciar mucho más que eso",
+        "hiddenCode": "T6 E6",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E7: La boda de mi mejor enemiga",
+        "meta": "13+ · 58m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/rasaR4B6hMk8Pe7aIAJxDrF9qq2.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E7: La boda de mi mejor enemiga",
+        "hiddenCode": "T6 E7",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E8: Salva al diablo, salva al mundo",
+        "meta": "13+ · 55m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/zhLiQkpDSp6zhuzpGISyEyGbiKm.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E8: Salva al diablo, salva al mundo",
+        "hiddenCode": "T6 E8",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E9: Adiós, Lucifer",
+        "meta": "13+ · 65m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/gB1AWXIYl8PKvbJgDmYL61zUwbH.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E9: Adiós, Lucifer",
+        "hiddenCode": "T6 E9",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E10: Compañeros hasta el fin",
+        "meta": "13+ · 53m · 2016",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/dahmfbzyZQMu9F8oryOlOQgWKAw.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E10: Compañeros hasta el fin",
+        "hiddenCode": "T6 E10",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      }
+    ]
+  }
+];
+
+
+    // 🔧 Ajusta automáticamente los episodios para que tengan videoUrl inicial
+(function() {
+  const preferred = localStorage.getItem('preferredLang') || 'latino';
+
+  window.playlist.forEach(season => {
+    season.episodes.forEach(ep => {
+      // Si no tiene videoUrl pero sí videos, crea uno usando el idioma preferido
+      if (!ep.videoUrl && ep.videos) {
+        ep.videoUrl = ep.videos[preferred] || ep.videos.latino || ep.videos.sub;
+      }
+    });
+  });
+
+  console.log('[playlist] Normalizada con idioma preferido:', preferred);
+})();
+
+
+</script>
+<script src="../player-series.js"></script>
+<script type="module" src="../player-series-module.js"></script>
+<script src="../wakelock.js"></script>
+<script src="../nav.js"></script>
+
+
+<script src="/ads.js" defer></script>
+<script src="/ads.js" defer></script>
+</body>
+</html>
