@@ -424,3 +424,25 @@ body.page-transition {
 .mySwiper .swiper-slide {
   position: relative;
 }
+
+/* Filas automáticas desde movies.json: las imágenes de origen son landscape.
+   El ancho queda fijo y la altura conserva la proporción real del archivo. */
+[data-auto-catalog] .scroll-container > a {
+  display: block;
+  flex: 0 0 220px;
+  width: 220px;
+}
+
+[data-auto-catalog] .scroll-container > a img.catalog-landscape {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  object-fit: contain;
+}
+
+@media (min-width: 1024px) {
+  [data-auto-catalog] .scroll-container > a {
+    flex-basis: 300px;
+    width: 300px;
+  }
+}

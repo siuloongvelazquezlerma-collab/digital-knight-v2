@@ -2195,9 +2195,175 @@ document.getElementById(
 loadFloatingNotification();
 
 
+// Agrega al final de cada pestaña los títulos de movies.json que todavía no
+// están incluidos manualmente en sus carruseles. Las secciones actuales no se
+// modifican, así que las colecciones y selecciones editoriales se conservan.
+async function cargarCatalogoEnCategorias() {
+  const idsExcluidosDeCarruseles = new Set(['telegram-comunidad', 'dinamica-premium']);
+  const categorias = [
+    { tabId: 'series', key: 'movie', title: 'Más películas' },
+    { tabId: 'peliculas', key: 'series', title: 'Más series' },
+    { tabId: 'hbo', key: 'family', title: 'Para ver en familia' },
+    { tabId: 'documentales', key: 'anime', title: 'Más anime' },
+    { tabId: 'mi-lista', key: 'dorama', title: 'Más doramas' }
+  ];
+
+  const normalizar = value => String(value || '')
+    .trim()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+
+  const normalizarRuta = value => {
+    let path = String(value || '').split(/[?#]/, 1)[0].replace(/\\/g, '/');
+    try {
+      path = decodeURIComponent(path);
+    } catch (_) {}
+    return normalizar(path.replace(/^\.\//, '').replace(/\/+$/, ''));
+  };
+
+  const obtenerCategoriaRaiz = item => {
+    const path = normalizarRuta(item.link);
+    return path.split('/')[0] || '';
+  };
+
+  const coincide = (item, key) => {
+    const type = normalizar(item.type);
+    const genres = Array.isArray(item.genres)
+      ? item.genres.map(normalizar)
+      : [];
+    const root = obtenerCategoriaRaiz(item);
+
+    if (key === 'movie') return type === 'movie';
+    if (key === 'series') return type === 'series';
+    if (key === 'family') return genres.includes('familia');
+    if (key === 'anime') {
+      return type === 'anime' || genres.includes('anime') || root === 'anime';
+    }
+    if (key === 'dorama') return root === 'doramas';
+    return false;
+  };
+
+  const crearCarrusel = (categoria, items, enlacesExistentes) => {
+    const linksIncluidos = new Set(enlacesExistentes);
+    const pendientes = items.filter(item => {
+      const link = normalizarRuta(item.link);
+      if (!link || linksIncluidos.has(link)) return false;
+      linksIncluidos.add(link);
+      return true;
+    });
+
+    if (!pendientes.length) return;
+
+    // Mezclar los títulos en cada carga, conservando el orden anterior para
+    // forzar un cambio si la mezcla aleatoria resultara exactamente igual.
+    for (let i = pendientes.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pendientes[i], pendientes[j]] = [pendientes[j], pendientes[i]];
+    }
+
+    const orderKey = `dk_catalog_order_${categoria.key}`;
+    const currentOrder = pendientes.map(item => normalizarRuta(item.link));
+    try {
+      const previousOrder = JSON.parse(sessionStorage.getItem(orderKey) || 'null');
+      if (
+        pendientes.length > 1 &&
+        Array.isArray(previousOrder) &&
+        previousOrder.length === currentOrder.length &&
+        previousOrder.every((link, index) => link === currentOrder[index])
+      ) {
+        [pendientes[0], pendientes[1]] = [pendientes[1], pendientes[0]];
+      }
+      sessionStorage.setItem(
+        orderKey,
+        JSON.stringify(pendientes.map(item => normalizarRuta(item.link)))
+      );
+    } catch (_) {
+      // Si sessionStorage no está disponible, se conserva la mezcla aleatoria.
+    }
+
+    const content = document.querySelector(
+      `.section-content[data-section="${categoria.tabId}"]`
+    );
+    if (!content || content.querySelector(`[data-auto-catalog="${categoria.key}"]`)) return;
+
+    const section = document.createElement('div');
+    section.className = 'movie-section';
+    section.dataset.autoCatalog = categoria.key;
+
+    const heading = document.createElement('h2');
+    heading.textContent = categoria.title;
+    section.appendChild(heading);
+
+    const container = document.createElement('div');
+    container.className = 'scroll-container';
+
+    pendientes.forEach(item => {
+      if (!item.poster || /^(?:javascript|data):/i.test(String(item.link || ''))) return;
+
+      const anchor = document.createElement('a');
+      anchor.href = item.link;
+      anchor.title = item.title || '';
+
+      const image = document.createElement('img');
+      image.src = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"></svg>';
+      image.dataset.src = item.poster;
+      image.alt = item.title || '';
+      image.className = 'lazy-img catalog-landscape';
+      image.loading = 'lazy';
+      image.decoding = 'async';
+
+      anchor.appendChild(image);
+      container.appendChild(anchor);
+      observer.observe(image);
+    });
+
+    if (!container.childElementCount) return;
+    section.appendChild(container);
+    content.appendChild(section);
+  };
+
+  try {
+    const response = await fetch(`movies.json?v=${Date.now()}`);
+    if (!response.ok) throw new Error(`movies.json respondió ${response.status}`);
+
+    const catalog = await response.json();
+    if (!Array.isArray(catalog)) throw new Error('movies.json no contiene una lista');
+
+    categorias.forEach(categoria => {
+      const content = document.querySelector(
+        `.section-content[data-section="${categoria.tabId}"]`
+      );
+      if (!content) return;
+
+      const enlacesExistentes = new Set(
+        Array.from(content.querySelectorAll('a[href]'), anchor =>
+          normalizarRuta(anchor.getAttribute('href'))
+        )
+      );
+
+      crearCarrusel(
+        categoria,
+        catalog.filter(item =>
+          item &&
+          !idsExcluidosDeCarruseles.has(normalizar(item.id)) &&
+          coincide(item, categoria.key)
+        ),
+        enlacesExistentes
+      );
+    });
+  } catch (error) {
+    // El catálogo es un complemento: si no está disponible, los carruseles
+    // escritos en main.html siguen funcionando sin cambios.
+    console.warn('No se pudo completar los carruseles desde movies.json:', error);
+  }
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
 
     console.log('🚀 script.js cargado');
+
+    cargarCatalogoEnCategorias();
 
     const cargado = await cargarSwiperInicio();
 
