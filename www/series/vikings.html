@@ -1,0 +1,1985 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+
+
+  <title>Vikings</title>
+  <script src="../loader.min.js"></script>
+  <meta name="theme-color" content="#01011d">
+  <meta name="background-color" content="#01011d">
+<meta name="msapplication-navbutton-color" content="#01011d">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#01011d" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="" id="ogTitle">
+<meta property="og:description" content="" id="ogDesc">
+<meta property="og:image" content="" id="ogImage">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="" id="ogUrl">
+<meta property="og:type" content="video.movie">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="" id="twTitle">
+<meta name="twitter:description" content="" id="twDesc">
+<meta name="twitter:image" content="" id="twImage">
+
+
+  <script disable-devtool-auto src="https://cdn.jsdelivr.net/npm/disable-devtool@latest"></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons"> 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-ChzD5StK818vBAQZL5n94vJUmJl+jz1Ro8AiyOsd0GWIT6saFOY+zG+VVM/LMxltwGPplT7tI9On7kVCXkmVc=" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined">
+   <link rel="icon" type="image/png" sizes="32x32" href="../logo-2025.png">
+    <link rel="manifest" href="../manifest.json">
+   <link href="https://vjs.zencdn.net/8.5.2/video-js.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="../anime.css">
+  <style>
+   
+
+.cover {
+  position: relative;
+  width: 100%;
+  background: url("https://image.tmdb.org/t/p/original/8UsMa5UVR1onQWLc2jf5IFKuokn.jpg") no-repeat center top;
+  background-size: contain;
+  background-position: center top;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.cover::before,
+.cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+
+
+.cover-landscape {
+  position: absolute;
+  inset: 0;
+  background: url("https://image.tmdb.org/t/p/original/7nVMSbeWv7oo3xbx6YKGCc8v2ZR.jpg") no-repeat center top;
+  background-size: cover;
+  z-index: 0; /* <- Esto es clave para que se vea debajo del contenido, pero por encima del fondo negro */
+  display: none;
+}
+
+.cover::backdrop,
+.cover-landscape::backdrop {
+  transition: none;
+}
+
+.cover::before,
+.cover::after,
+.cover-landscape::before,
+.cover-landscape::after {
+  transition: none; /* No tocamos tus gradientes */
+}
+
+.cover-image-overlay,
+.cover-landscape-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  transition: background 0.4s ease;
+  z-index: 0.5; /* justo encima del fondo, pero debajo de contenido y gradientes */
+  pointer-events: none;
+}
+
+
+
+
+
+/* Ocultar sombras en landscape */
+@media screen and (orientation: landscape) {
+  .cover::before,
+  .cover::after {
+    display: none;
+  }
+
+  .cover-landscape {
+    display: block;
+  }
+}
+
+.cover-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Mostrar landscape solo en modo horizontal */
+@media screen and (orientation: landscape) {
+  .cover {
+    background: none;
+  }
+
+  .cover-landscape {
+    display: block;
+  }
+}
+
+
+.cover-content img.logo {
+    width: 220px;
+    margin-bottom: 10px;
+  }
+
+  @media (orientation: landscape) {
+    
+  
+    .cover-content img.logo {
+      width: 120px;
+      margin: 0 0 0.5rem 0;
+    }
+  
+    
+  }
+  
+  
+  @media (min-width: 1200px) {
+    .cover-content img.logo {
+      margin-top: 200px;
+      width: 420px;
+      margin-bottom: 0px;
+    }
+  
+    
+  }
+
+    </style>
+</head>
+<body class="page-loading"
+      oncontextmenu="return false"
+      ondragstart="return false"
+      onselectstart="return false">
+  <div class="custom-top-bar">
+    <button onclick="window.history.back()">
+      <span class="material-icons">arrow_back</span>
+    </button>
+    <button onclick="location.reload()">
+      <span class="material-icons">refresh</span>
+    </button>
+  </div>
+    <header id="header">
+        <a href="javascript:history.back();" id="back-link" class="icon-link" tabindex="1">
+            <span class="material-icons">chevron_left</span>
+        </a>
+        <span id="page-title" class="page-title">Vikings</span> <!-- Título oculto por defecto -->
+    </header>
+    <!-- Tabs para pantallas grandes -->
+<div class="tabs tabs-secondary">
+  <!-- Logo a la izquierda -->
+  <a href="../main.html">
+    <img src="https://od.lk/s/M18zMTIxODI5MjVf/Knight.png" width="150px" class="logo" />
+  </a>
+
+  <!-- Tabs centradas -->
+  <div class="tabs-wrapper">
+    <a href="../main.html#inicio" class="tab">Inicio</a>
+    <a href="../main.html#series" class="tab">Películas</a>
+    <a href="../main.html#peliculas" class="tab">Series</a>
+    <a href="../main.html#hbo" class="tab">Anime</a>
+    <a href="../main.html#documentales" class="tab">Familia</a>
+    <a href="../main.html#mi-lista" class="tab">Doramas</a>
+  </div>
+
+  <!-- Íconos a la derecha -->
+  <div class="icons">
+    <!-- FAVORITOS -->
+    <a href="../new favoritos 2025.html" class="header-only">
+      <span class="material-icons-outlined">bookmark_border</span>
+    </a>
+
+    <!-- BUSCAR -->
+    <a href="../New search page 2025.html" class="header-only">
+      <span class="material-icons-outlined">search</span>
+    </a>
+
+    <!-- PERFIL -->
+    <a href="../perfil digital Knight 2025.html" class="header-only">
+      <img src="https://od.lk/s/M18zMTIxOTE0Mjlf/logo%202025.png" alt="Perfil" class="profile-icon-footer" id="headerProfileIcon" />
+    </a>
+  </div>
+</div>
+
+<!-- COVER / PORTADA -->
+<div class="cover" id="cover">
+  <!-- FONDO LANDSCAPE SOLO PARA MODO HORIZONTAL -->
+  <div class="cover-landscape">
+    <div class="cover-landscape-image-overlay"></div> <!-- Overlay para imagen landscape -->
+    <div class="cover-landscape-shadow-left"></div>
+  </div>
+
+  <div class="cover-image-overlay"></div> <!-- Overlay para imagen portrait -->
+  
+  <div class="cover-content">
+    <img src="https://image.tmdb.org/t/p/original/zCZc25Mb75CO5rY2ouiHiS7vpGz.png" alt="Vikings Logo "class="logo" oncontextmenu="return false" draggable="false">
+    <div class="meta">18+   6 temporadas   2013   Dob Lat</div>
+  
+      <button id="resumeButton" class="watch-button" onclick="playLastWatchedEpisode()" tabindex="3">
+        <span class="material-icons">play_arrow</span> Mira T1 E1
+      </button>
+  
+      <!-- NUEVO BLOQUE DE ICONOS -->
+      <div class="iconos">
+        <!-- Botón de Favoritos -->
+        <button id="favoritoBtn" data-identificador="Vikings" onclick="toggleFavorito()">
+          <span id="favoritoIcon" class="material-icons-outlined">add</span>
+          <p id="favoritoText">Favoritos</p>
+        </button>
+  
+        <!-- Info oculta para localStorage -->
+        <div id="favoritoData" style="display: none;">
+          <img id="favoritoImagen" class="poster" src="https://image.tmdb.org/t/p/original/gNIwh41v7Pe8hwF8XEu5JdH4s6B.jpg" alt="Poster de la Película">
+          <a id="favoritoEnlace" href="vikings.html"></a>
+          <span id="nombre">Vikings</span>
+      </div>
+  
+        <!-- Botón de Compartir -->
+        <div class="action-item" id="compartirBtn">
+          <span class="material-icons-outlined">share</span>
+          <p>Compartir</p>
+        </div>
+              </div>
+  
+      <div class="description">
+        Narra el ascenso del legendario guerrero Ragnar Lothbrok. La trama sigue su evolución desde un humilde granjero escandinavo hasta convertirse en un poderoso rey vikingo tras desafiar a los líderes loc...  </div>
+    </div>
+  </div>
+  
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('episodes')">Episodios</button>
+    <button class="tab" onclick="showTab('suggested')">Quizá también te guste</button>
+  </div>
+  
+  <div id="episodes" class="tab-content">
+    <div class="season-selector">
+      <select id="seasonSelect" onchange="renderEpisodes()"></select>
+    </div>
+    <div id="episodeList"></div>
+  </div>
+  
+  <div id="suggested" class="tab-content" style="display: none;">
+    <div class="suggested-grid">
+
+      <div class="suggested-item">
+        <a href="vikingos-valhalla.html">
+          <img src="https://image.tmdb.org/t/p/w300/3KcjNG0A144qbhJoIBkcmXxzgay.jpg" alt="Vikingos: Valhalla" oncontextmenu="return false" draggable="false">
+        </a>
+        <div class="suggested-info">
+          <div class="title">Vikingos: Valhalla</div>
+          <div class="meta-row">
+            <span class="meta">Dob | Lat</span>
+          </div>
+        </div>
+      </div>
+
+       <div class="suggested-item">
+        <a href="diarios-de-vampiros.html">
+          <img src="https://image.tmdb.org/t/p/w300/1OCPmsMsO43FKiJ3XNaXwwZM1Wn.jpg" alt="Diarios de Vampiros" oncontextmenu="return false" draggable="false">
+        </a>
+        <div class="suggested-info">
+          <div class="title">Diarios de Vampiros</div>
+          <div class="meta-row">
+            <span class="meta">Dob | Lat</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="suggested-item">
+        <a href="juego-de-tronos.html">
+          <img src="https://image.tmdb.org/t/p/w300/6eEYfJtcJQ6e6J2lzkgzUDShR6V.jpg" alt="Juego De Tronos" oncontextmenu="return false" draggable="false">
+        </a>
+        <div class="suggested-info">
+          <div class="title">Juego De Tronos</div>
+          <div class="meta-row">
+            <span class="meta">Dob | Lat</span>
+          </div>
+        </div>
+      </div>
+
+     <div class="suggested-item">
+            <a href="the boys.html">
+              <img src="https://image.tmdb.org/t/p/w300/5kgY14oisiHcJ4zq0Xgq1e97PHm.jpg" alt="The Boys" oncontextmenu="return false" draggable="false">
+            </a>
+            <div class="suggested-info">
+              <div class="title">The Boys</div>
+              <div class="meta-row">
+                <span class="meta">Dob | Lat</span>
+              </div>
+            </div>
+          </div>
+</div>
+        </div>
+    
+
+  
+  <!-- OVERLAY -->
+<div id="menuOverlay" class="menu-overlay hidden" onclick="closeSeasonMenu()"></div>
+
+<!-- MENÚ DESLIZANTE DE TEMPORADAS -->
+<div id="seasonMenu" class="season-menu hidden">
+  <div class="season-menu-header">
+    <div class="menu-drag-indicator"></div>
+  </div>
+  <div id="seasonOptions"></div>
+</div>
+
+  
+  
+<!-- PLAYER -->
+<div class="player" id="player">
+  <video playsinline webkit-playsinline
+    id="video"
+    class="video-js vjs-default-skin"
+    preload="auto"
+    width="100%"
+    height="100%"
+    poster="https://wallpapercave.com/wp/wp5415042.jpg"
+    data-setup='{"controls": false, "autoplay": false, "preload": "auto"}'>
+    <source id="videoSource" src="tu video.mp4" type="video/mp4" />
+  </video>
+
+  <!-- Loader -->
+  <div class="video-loader hidden" id="videoLoader">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Aspect Ratio Label -->
+  <div id="aspectLabel" style="
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.7);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 16px;
+    display: none;
+    z-index: 9999;
+  ">
+    cover
+  </div>
+
+ <div class="overlay-top" id="overlayTop"></div>
+<div class="overlay-bottom" id="overlayBottom"></div>
+
+    
+    <div class="overlay" id="overlay"></div>
+
+  <!-- Botón Omitir Intro -->
+  <div class="skip-intro hidden" id="skipIntroBtn" onclick="skipIntro()">
+    <span class="material-icons">fast_forward</span>
+    <span class="label">Omitir intro</span>
+  </div>
+
+  <!-- Botón Siguiente Episodio -->
+  <div class="next-episode hidden" id="nextEpisodeBtn" onclick="playNextEpisode()">
+    <div class="icon-container">
+      <svg class="circle-timer" viewBox="0 0 36 36">
+        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 1 1 0 31.831 a 15.9155 15.9155 0 1 1 0 -31.831"/>
+        <path class="circle-fill" id="circleProgress" stroke-dasharray="0, 100" d="M18 2.0845
+          a 15.9155 15.9155 0 1 1 0 31.831
+          a 15.9155 15.9155 0 1 1 0 -31.831"/>
+      </svg>
+      <span class="material-icons play-icon">play_arrow</span>
+    </div>
+    <span class="label" id="nextEpisodeLabel">Siguiente episodio</span>
+  </div>
+
+  <div class="controls" id="controls">
+    <div class="top-bar">
+      <div class="icon-btn material-icons" onclick="goBack()">chevron_left</div>
+  
+      <div style="display: flex; gap: 15px; align-items: center;">
+        <!-- 🌐 Botón de idioma con mini menú -->
+       <!-- <div class="icon-btn" id="langBtnWrapper" style="position:relative; display:flex; align-items:center; gap:5px;">
+          <span class="material-icons" id="langIcon">chat</span>
+  
+          <div id="langMenu" class="lang-menu">
+            <div class="lang-option" data-lang="latino">
+              <span class="check"></span> Latino
+            </div>
+            <div class="lang-option" data-lang="sub">
+              <span class="check"></span> Inglés (Subtítulos)
+            </div>
+            <button id="langConfirmBtn">Listo</button>
+          </div>
+        </div>-->
+        <!-- 🌐 Fin menú de idioma -->
+  
+        <div class="icon-btn material-icons" onclick="castCurrentVideo()">cast</div>
+        <div class="icon-btn material-icons" onclick="toggleAspectRatio()">aspect_ratio</div>
+      </div>
+    </div>
+
+    <div class="center-controls">
+      <button class="btn" onclick="skip(-10)">
+        <span class="material-icons">replay_10</span>
+      </button>
+      <button class="btn" id="playPauseBtn" onclick="togglePlay()">
+        <span class="material-icons">play_arrow</span>
+      </button>
+      <button class="btn" onclick="skip(10)">
+        <span class="material-icons">forward_10</span>
+      </button>
+    </div>
+
+    <div class="bottom-bar">
+      <div id="episodeHeader">
+        <div class="title">Vikings</div>
+        <div class="subtitle" id="episodeSubtitle"></div>
+      </div>
+
+      <div class="progress-container">
+        <div class="buffer-bar" id="bufferBar"></div>
+        <input type="range" class="progress" id="progress" value="0" max="100">
+        <div class="time" id="duration">- 00:00</div>
+      </div>
+
+      <!-- 🚀 Botones Extra (Reiniciar / Siguiente Episodio) -->
+      <div class="extra-controls">
+        <button class="btn" onclick="restartVideo()">
+          <span class="material-icons">skip_previous</span>
+          <span class="label">Reiniciar</span>
+        </button>
+        <button class="btn" onclick="playNextEpisode()">
+          <span class="material-icons">skip_next</span>
+          <span class="label">Sig. Epi</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+  
+<footer class="footer">
+  <a href="../main.html" class="footer-icon" tabindex="14">
+      <span class="material-icons-outlined">home</span>
+      <span class="material-icons">home</span>
+  </a>
+  <a href="../new favoritos 2025.html" class="footer-icon" tabindex="15">
+      <span class="material-icons-outlined">bookmark_border</span>
+      <span class="material-icons">bookmark</span>
+  </a>
+  <a href="../downloads.html" class="footer-icon download-footer" tabindex="16">
+    <span class="material-icons-outlined">arrow_downward</span>
+    <span class="material-icons">arrow_downward</span>
+</a>
+    <a href="../New search page 2025.html" class="footer-icon" tabindex="17">
+        <span class="material-icons-outlined">search</span>
+        <span class="material-icons">search</span>
+    </a>
+</footer>
+
+  <script src="https://vjs.zencdn.net/8.5.2/video.min.js"></script>
+
+  <script src="../share.js"></script>
+
+<script>
+
+const seriesId = "vikings-44217";
+window.seriesId = seriesId;
+
+// --- PLAYLIST ---
+// --- PLAYLIST ---
+window.playlist = [
+  {
+    "season": "Temporada 1",
+    "episodes":[
+      {
+        "title": "E1: Ritos de iniciación",
+        "meta": "18+ · 47m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/7cuiE0fvDXnCyVbQ5EXHtIz2sAr.jpg",
+        "videos": {
+          "latino": "https://od.lk/d/M18zNDIxNzEyMTRfdWVhNlM/Vikingos%20Temporada%201%20C%C3%A1pitulo%201.mp4",
+          "sub": ""
+        },
+        "downloadUrl": "https://od.lk/d/M18zNDIxNzEyMTRfdWVhNlM/Vikingos%20Temporada%201%20C%C3%A1pitulo%201.mp4",
+        "episodeCode": "T1 E1: Ritos de iniciación",
+        "hiddenCode": "T1 E1",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E2: La furia de los hombres del norte",
+        "meta": "18+ · 47m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/5IN9TOLnqt9dpIC3h6xnmGNqZuz.jpg",
+        "videos": {
+          "latino": "https://od.lk/d/M18zNDIxNzEzMzVfSGkwUzQ/Vikingos%20Temporada%201%20C%C3%A1pitulo%202.mp4",
+          "sub": ""
+        },
+        "downloadUrl": "https://od.lk/d/M18zNDIxNzEzMzVfSGkwUzQ/Vikingos%20Temporada%201%20C%C3%A1pitulo%202.mp4",
+        "episodeCode": "T1 E2: La furia de los hombres del norte",
+        "hiddenCode": "T1 E2",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E3: Desposeídos",
+        "meta": "18+ · 45m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/srvPbivGYPH0hpFA9rqsmDXnO2Z.jpg",
+        "videos": {
+          "latino": "https://od.lk/d/M18zNDIxNzE0NzRfQ1hyMDI/Vikingos%20Temporada%201%20C%C3%A1pitulo%203.mp4",
+          "sub": ""
+        },
+        "downloadUrl": "https://od.lk/d/M18zNDIxNzE0NzRfQ1hyMDI/Vikingos%20Temporada%201%20C%C3%A1pitulo%203.mp4",
+        "episodeCode": "T1 E3: Desposeídos",
+        "hiddenCode": "T1 E3",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E4: Juicio",
+        "meta": "18+ · 45m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/lmGxHLz8EExTSrN4e44g6wCnvyE.jpg",
+        "videos": {
+          "latino": "https://od.lk/d/M18zNDIxNzE1NzlfeDFzZHI/Vikingos%20Temporada%201%20C%C3%A1pitulo%204.mp4",
+          "sub": ""
+        },
+        "downloadUrl": "https://od.lk/d/M18zNDIxNzE1NzlfeDFzZHI/Vikingos%20Temporada%201%20C%C3%A1pitulo%204.mp4",
+        "episodeCode": "T1 E4: Juicio",
+        "hiddenCode": "T1 E4",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E5: Asalto",
+        "meta": "18+ · 44m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/yKgFdIa1D4X4koiNFzfxv4G5T4b.jpg",
+        "videos": {
+          "latino": "https://od.lk/d/M18zNDIxNzE2OTJfemNvTGU/Vikingos%20Temporada%201%20C%C3%A1pitulo%205.mp4",
+          "sub": ""
+        },
+        "downloadUrl": "https://od.lk/d/M18zNDIxNzE2OTJfemNvTGU/Vikingos%20Temporada%201%20C%C3%A1pitulo%205.mp4",
+        "episodeCode": "T1 E5: Asalto",
+        "hiddenCode": "T1 E5",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E6: El entierro de los muertos",
+        "meta": "18+ · 44m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/kbcaeoP4vz6ggqFHKGPAtTBWCgr.jpg",
+        "videos": {
+          "latino": "https://od.lk/d/M18zNDIxNzE4MDlfOG9XYzQ/Vikingos%20Temporada%201%20C%C3%A1pitulo%206.mp4",
+          "sub": ""
+        },
+        "downloadUrl": "https://od.lk/d/M18zNDIxNzE4MDlfOG9XYzQ/Vikingos%20Temporada%201%20C%C3%A1pitulo%206.mp4",
+        "episodeCode": "T1 E6: El entierro de los muertos",
+        "hiddenCode": "T1 E6",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E7: El rescate de un rey",
+        "meta": "18+ · 44m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/tJFeOQIcK7BCBbMmGTqO9FF9noi.jpg",
+        "videos": {
+          "latino": "https://od.lk/d/M18zNDIxNzE5MTZfMGZNbHg/Vikingos%20Temporada%201%20C%C3%A1pitulo%207.mp4",
+          "sub": ""
+        },
+        "downloadUrl": "https://od.lk/d/M18zNDIxNzE5MTZfMGZNbHg/Vikingos%20Temporada%201%20C%C3%A1pitulo%207.mp4",
+        "episodeCode": "T1 E7: El rescate de un rey",
+        "hiddenCode": "T1 E7",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E8: Sacrificio",
+        "meta": "18+ · 47m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/z8sDwBSk48Al52CdA9u4vnPvWJQ.jpg",
+        "videos": {
+          "latino": "https://od.lk/d/M18zNDIxNzIwMjRfY0kzUFo/Vikingos%20Temporada%201%20C%C3%A1pitulo%208.mp4",
+          "sub": ""
+        },
+        "downloadUrl": "https://od.lk/d/M18zNDIxNzIwMjRfY0kzUFo/Vikingos%20Temporada%201%20C%C3%A1pitulo%208.mp4",
+        "episodeCode": "T1 E8: Sacrificio",
+        "hiddenCode": "T1 E8",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E9: Todos cambian",
+        "meta": "18+ · 45m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/oyNW4u6DhkaF9m44RXo3Lwwc0WC.jpg",
+        "videos": {
+          "latino": "https://od.lk/d/M18zNDIxNzIxMjZfM1NoRFA/Vikingos%20Temporada%201%20C%C3%A1pitulo%209.mp4",
+          "sub": ""
+        },
+        "downloadUrl": "https://od.lk/d/M18zNDIxNzIxMjZfM1NoRFA/Vikingos%20Temporada%201%20C%C3%A1pitulo%209.mp4",
+        "episodeCode": "T1 E9: Todos cambian",
+        "hiddenCode": "T1 E9",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      }
+    ]
+  },
+  {
+    "season": "Temporada 2",
+    "episodes": [
+      {
+        "title": "E1: Guerra entre hermanos",
+        "meta": "18+ · 48m · 2014",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/new6dK6yNOcXysMvm8KDp7pKqod.jpg",
+        "videos": {
+          "latino": "https://od.lk/d/M18zNDIxNzU0NDFfb3BFelI/Vikingos%20Temporada%202%20C%C3%A1pitulo%201.mp4",
+          "sub": ""
+        },
+        "downloadUrl": "https://od.lk/d/M18zNDIxNzU0NDFfb3BFelI/Vikingos%20Temporada%202%20C%C3%A1pitulo%201.mp4",
+        "episodeCode": "T2 E1: Guerra entre hermanos",
+        "hiddenCode": "T2 E1",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E2: Invasión",
+        "meta": "18+ · 46m · 2014",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/2DWsKFy51lt1gYlcn2zy4DlqCGV.jpg",
+        "videos": {
+          "latino": "https://od.lk/d/M18zNDIxNzU2NjlfaW9PNFc/Vikingos%20Temporada%202%20C%C3%A1pitulo%202.mp4",
+          "sub": ""
+        },
+        "downloadUrl": "https://od.lk/d/M18zNDIxNzU2NjlfaW9PNFc/Vikingos%20Temporada%202%20C%C3%A1pitulo%202.mp4",
+        "episodeCode": "T2 E2: Invasión",
+        "hiddenCode": "T2 E2",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E3: Traición",
+        "meta": "18+ · 46m · 2014",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/a7v9k61yKmqRnRvr20cw4lzckJq.jpg",
+        "videos": {
+          "latino": "https://od.lk/d/M18zNDIxNzU5MDVfbkZWbTg/Vikingos%20Temporada%202%20C%C3%A1pitulo%203.mp4",
+          "sub": ""
+        },
+        "downloadUrl": "https://od.lk/d/M18zNDIxNzU5MDVfbkZWbTg/Vikingos%20Temporada%202%20C%C3%A1pitulo%203.mp4",
+        "episodeCode": "T2 E3: Traición",
+        "hiddenCode": "T2 E3",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E4: Ojo por ojo",
+        "meta": "18+ · 47m · 2014",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/juWaNsM6TDCvxQ1J5j7T9qM4AVT.jpg",
+        "videos": {
+          "latino": "https://od.lk/d/M18zNDIxNzYwMDVfbUxuYks/Vikingos%20Temporada%202%20C%C3%A1pitulo%204.mp4",
+          "sub": ""
+        },
+        "downloadUrl": "https://od.lk/d/M18zNDIxNzYwMDVfbUxuYks/Vikingos%20Temporada%202%20C%C3%A1pitulo%204.mp4",
+        "episodeCode": "T2 E4: Ojo por ojo",
+        "hiddenCode": "T2 E4",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E5: Respuestas en sangre",
+        "meta": "18+ · 47m · 2014",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/uMctGpmxDEfFcLDv37y63IxURHC.jpg",
+        "videos": {
+          "latino": "https://od.lk/d/M18zNDIxNzYzODhfeDVBN3Q/Vikingos%20Temporada%202%20C%C3%A1pitulo%205.mp4",
+          "sub": ""
+        },
+        "downloadUrl": "https://od.lk/d/M18zNDIxNzYzODhfeDVBN3Q/Vikingos%20Temporada%202%20C%C3%A1pitulo%205.mp4",
+        "episodeCode": "T2 E5: Respuestas en sangre",
+        "hiddenCode": "T2 E5",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E6: Imperdonables",
+        "meta": "18+ · 44m · 2014",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/hS0pqJLCh9HAWI9JC76sc4ScnFN.jpg",
+        "videos": {
+          "latino": "https://od.lk/d/M18zNDIxNzYxMzRfVVh4b00/Vikingos%20Temporada%202%20C%C3%A1pitulo%206.mp4",
+          "sub": ""
+        },
+        "downloadUrl": "https://od.lk/d/M18zNDIxNzYxMzRfVVh4b00/Vikingos%20Temporada%202%20C%C3%A1pitulo%206.mp4",
+        "episodeCode": "T2 E6: Imperdonables",
+        "hiddenCode": "T2 E6",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E7: Águila de sangre",
+        "meta": "18+ · 52m · 2014",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/5cifsP8FNSVolSgVFx88ctHfRpp.jpg",
+        "videos": {
+          "latino": "https://od.lk/d/M18zNDIxNzYyNThfaGVEWTU/Vikingos%20Temporada%202%20C%C3%A1pitulo%207.mp4",
+          "sub": ""
+        },
+        "downloadUrl": "https://od.lk/d/M18zNDIxNzYyNThfaGVEWTU/Vikingos%20Temporada%202%20C%C3%A1pitulo%207.mp4",
+        "episodeCode": "T2 E7: Águila de sangre",
+        "hiddenCode": "T2 E7",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E8: Deshuesado",
+        "meta": "18+ · 48m · 2014",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/b7yBD85DDvs7kdq1UxGSls8sy6E.jpg",
+        "videos": {
+          "latino": "https://od.lk/d/M18zNDIxNzU3OTZfM1dLS0E/Vikingos%20Temporada%202%20C%C3%A1pitulo%208.mp4",
+          "sub": ""
+        },
+        "downloadUrl": "https://od.lk/d/M18zNDIxNzU3OTZfM1dLS0E/Vikingos%20Temporada%202%20C%C3%A1pitulo%208.mp4",
+        "episodeCode": "T2 E8: Deshuesado",
+        "hiddenCode": "T2 E8",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E9: La elección",
+        "meta": "18+ · 46m · 2014",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/zoNFrK1ARgFtuT15v9VGbqSjt3m.jpg",
+        "videos": {
+          "latino": "https://od.lk/d/M18zNDIxNzY1MTVfRDZvdmk/Vikingos%20Temporada%202%20C%C3%A1pitulo%209.mp4",
+          "sub": ""
+        },
+        "downloadUrl": "https://od.lk/d/M18zNDIxNzY1MTVfRDZvdmk/Vikingos%20Temporada%202%20C%C3%A1pitulo%209.mp4",
+        "episodeCode": "T2 E9: La elección",
+        "hiddenCode": "T2 E9",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E10: El padre nuestro",
+        "meta": "18+ · 46m · 2014",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/dBfQlXePKuoSwy6eCUOY8t2irOb.jpg",
+        "videos": {
+          "latino": "https://od.lk/d/M18zNDIxNzU1NjRfQU1pbk8/Vikingos%20Temporada%202%20C%C3%A1pitulo%2010.mp4",
+          "sub": ""
+        },
+        "downloadUrl": "https://od.lk/d/M18zNDIxNzU1NjRfQU1pbk8/Vikingos%20Temporada%202%20C%C3%A1pitulo%2010.mp4",
+        "episodeCode": "T2 E10: El padre nuestro",
+        "hiddenCode": "T2 E10",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      }
+    ]
+  },
+  {
+    "season": "Temporada 3",
+    "episodes": [
+      {
+        "title": "E1: Mercenario",
+        "meta": "NR · 49m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/lxkXxSHLqkqM7vSGaZLTRbVnfvw.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E1: Mercenario",
+        "hiddenCode": "T3 E1",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E2: El descarriado",
+        "meta": "NR · 44m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/l3FI55cfzldcO3jhNX1CeSctabN.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E2: El descarriado",
+        "hiddenCode": "T3 E2",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E3: El destino del guerrero",
+        "meta": "NR · 44m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/d4BYOprH5Ymf2VlglH3UnEZWc8P.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E3: El destino del guerrero",
+        "hiddenCode": "T3 E3",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E4: Marcado",
+        "meta": "NR · 44m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/5w5PZjjiT0fscns1td55qEuR2np.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E4: Marcado",
+        "hiddenCode": "T3 E4",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E5: El usurpador",
+        "meta": "NR · 44m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/PkbyH1xQZy63SycZT07IOTSF1N.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E5: El usurpador",
+        "hiddenCode": "T3 E5",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E6: Vuelto a nacer",
+        "meta": "NR · 44m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/9n8pc6XwRlEeeMb4nrukUGzRHS9.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E6: Vuelto a nacer",
+        "hiddenCode": "T3 E6",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E7: Paris",
+        "meta": "NR · 44m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/cFFY8zOjUQlACFAKyMIufup3VjE.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E7: Paris",
+        "hiddenCode": "T3 E7",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E8: ¡A las puertas!",
+        "meta": "NR · 44m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/5Wmmag8yK7kPyLunTnx9DuQAJTs.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E8: ¡A las puertas!",
+        "hiddenCode": "T3 E8",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E9: Punto de quiebra",
+        "meta": "NR · 44m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/kJerWFq6iuToWn6NJf2hwkXzFUO.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E9: Punto de quiebra",
+        "hiddenCode": "T3 E9",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E10: Los muertos",
+        "meta": "NR · 44m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/5KpRWZYaZ8Tjxn40TQzPj4Tnk9t.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T3 E10: Los muertos",
+        "hiddenCode": "T3 E10",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      }
+    ]
+  },
+  {
+    "season": "Temporada 4",
+    "episodes": [
+      {
+        "title": "E1: Una buena traición",
+        "meta": "NR · 47m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/hrwR0Ttjrr4iuiMWBVr9dTN2Aa7.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E1: Una buena traición",
+        "hiddenCode": "T4 E1",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E2: Muerte a la reina",
+        "meta": "NR · 44m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/fLmE6zAIwmL1tmzsPylRrxNvlac.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E2: Muerte a la reina",
+        "hiddenCode": "T4 E2",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E3: Clemencia",
+        "meta": "NR · 49m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/whXSA0wNJ5huU8GwA1gVWoqOEpb.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E3: Clemencia",
+        "hiddenCode": "T4 E3",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E4: El solsticio de invierno",
+        "meta": "NR · 44m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/aj2TVz5b4U3uPicwQoRa3Z2ebxh.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E4: El solsticio de invierno",
+        "hiddenCode": "T4 E4",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E5: Prometida",
+        "meta": "NR · 45m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/uHJAV3pXqNw3gNl73Tx5aZi3HHe.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E5: Prometida",
+        "hiddenCode": "T4 E5",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E6: Lo que podría haber sido",
+        "meta": "NR · 44m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/zGAYf5xNRQSiS8cirRYnyonvlnH.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E6: Lo que podría haber sido",
+        "hiddenCode": "T4 E6",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E7: Beneficios y pérdidas",
+        "meta": "NR · 45m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/iNzGDvCcceZJ6AG5B8LA0LdbBen.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E7: Beneficios y pérdidas",
+        "hiddenCode": "T4 E7",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E8: Porte",
+        "meta": "NR · 45m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/tnwyCySvtyEtKX2OqUMaO0yTPmD.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E8: Porte",
+        "hiddenCode": "T4 E8",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E9: Muerte alrededor",
+        "meta": "NR · 45m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/m4gzIOird8hnGMlPd9xDhz8GBbO.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E9: Muerte alrededor",
+        "hiddenCode": "T4 E9",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E10: El último barco",
+        "meta": "NR · 44m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/cvezBE5fO95KKl5ZEsXh3MOjUNw.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E10: El último barco",
+        "hiddenCode": "T4 E10",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E11: El forastero",
+        "meta": "NR · 45m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/23bDUORmHdkWVdhFbqilDhuIxE0.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E11: El forastero",
+        "hiddenCode": "T4 E11",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E12: La visión",
+        "meta": "NR · 44m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/mQLcB8sbGJz9nd8th1kY5IyH4P4.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E12: La visión",
+        "hiddenCode": "T4 E12",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E13: Dos viajes",
+        "meta": "NR · 46m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/r9g10W86w9qYDhfbUwj6ger674t.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E13: Dos viajes",
+        "hiddenCode": "T4 E13",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E14: En la hora incierta antes del amanecer",
+        "meta": "NR · 45m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/grVk0TpiVv3g4kv9aqRY09PVAdT.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E14: En la hora incierta antes del amanecer",
+        "hiddenCode": "T4 E14",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E15: Todos Sus ángeles",
+        "meta": "NR · 47m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/bo8f6YozU0JIWhuAxdvAIfWPVqS.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E15: Todos Sus ángeles",
+        "hiddenCode": "T4 E15",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E16: Cruces",
+        "meta": "NR · 43m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/lXjAKqM6FzcE3jKzlv0hjnAIjnt.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E16: Cruces",
+        "hiddenCode": "T4 E16",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E17: Un gran ejército",
+        "meta": "NR · 44m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/nG5WMT0v3h6sXDUyZwzs7BcWi3z.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E17: Un gran ejército",
+        "hiddenCode": "T4 E17",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E18: Venganza",
+        "meta": "NR · 52m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/5HLpnL66LOOVOu33bQz7iEwTvvH.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E18: Venganza",
+        "hiddenCode": "T4 E18",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E19: En la víspera",
+        "meta": "NR · 44m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/lAPqhzVTyik6zJiRbkPTUlrCEMt.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E19: En la víspera",
+        "hiddenCode": "T4 E19",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E20: La hora de la verdad",
+        "meta": "NR · 46m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/p22hFeEGVqZu9hmMwMIHXxN30J4.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T4 E20: La hora de la verdad",
+        "hiddenCode": "T4 E20",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      }
+    ]
+  },
+  {
+    "season": "Temporada 5",
+    "episodes": [
+      {
+        "title": "E1: El rey pescador",
+        "meta": "NR · 46m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/p0B2fryD84NkeSG8IezwdswJryE.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E1: El rey pescador",
+        "hiddenCode": "T5 E1",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E2: Los difuntos",
+        "meta": "NR · 44m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/lh1FjFNHRPH53bp1eqcrfnXs8TV.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E2: Los difuntos",
+        "hiddenCode": "T5 E2",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E3: Patria",
+        "meta": "NR · 44m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/cAiBQE2KtsFQMWNXmJb7sSl4o7.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E3: Patria",
+        "hiddenCode": "T5 E3",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E4: El plan",
+        "meta": "NR · 44m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/mwhArS0AWSYKnES2Ne22vWgxl7Z.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E4: El plan",
+        "hiddenCode": "T5 E4",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E5: El prisionero",
+        "meta": "NR · 48m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/qW4zxYXVAIoodVC8G4ix7sLsP8H.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E5: El prisionero",
+        "hiddenCode": "T5 E5",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E6: El mensaje",
+        "meta": "NR · 47m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/cfmte4CzQuUyUka7gSLfNwDYLXD.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E6: El mensaje",
+        "hiddenCode": "T5 E6",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E7: Luna llena",
+        "meta": "NR · 45m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/vpHMCPaeOflXb8NZFKx2rGMSMYM.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E7: Luna llena",
+        "hiddenCode": "T5 E7",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E8: El chiste",
+        "meta": "NR · 46m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/ax7Qx3iaftydXA21h3JpdtL3DYG.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E8: El chiste",
+        "hiddenCode": "T5 E8",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E9: Una historia sencilla",
+        "meta": "NR · 46m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/aGDpMbiLDRSKw67o5RKTKpFUEMK.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E9: Una historia sencilla",
+        "hiddenCode": "T5 E9",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E10: Momentos visionarios",
+        "meta": "NR · 46m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/glnCGZWOccC4fVCihgggXo93bA2.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E10: Momentos visionarios",
+        "hiddenCode": "T5 E10",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E11: La revelación",
+        "meta": "NR · 45m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/tHBGZz1uxTbhP0KWZ8fUaUYcsZe.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E11: La revelación",
+        "hiddenCode": "T5 E11",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E12: El asesinato más vil",
+        "meta": "NR · 45m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/7RyxIQQ2S0y3ZxBuZ89lCsgmoD2.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E12: El asesinato más vil",
+        "hiddenCode": "T5 E12",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E13: Un nuevo dios",
+        "meta": "NR · 45m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/6DHMKxB7FXXHy4myQixMxmNyFFQ.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E13: Un nuevo dios",
+        "hiddenCode": "T5 E13",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E14: El momento perdido",
+        "meta": "NR · 44m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/xRSDThRVa1Xj3UpoIOR9xrqquZr.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E14: El momento perdido",
+        "hiddenCode": "T5 E14",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E15: Infierno",
+        "meta": "NR · 45m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/s56Ni5Ywi05t3gf4V9IN3QV16Zq.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E15: Infierno",
+        "hiddenCode": "T5 E15",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E16: El Buda",
+        "meta": "NR · 44m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/sZdh4eH8hoi2uU7Vt6zBRkNbqj1.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E16: El Buda",
+        "hiddenCode": "T5 E16",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E17: Cosas terribles",
+        "meta": "NR · 46m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/jkGKKRCkLkRMNBBnNMWTrDMCniE.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E17: Cosas terribles",
+        "hiddenCode": "T5 E17",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E18: Balder",
+        "meta": "NR · 45m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/zAzm9qFxGxOlnAig6sVRer8CKAf.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E18: Balder",
+        "hiddenCode": "T5 E18",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E19: Lo que pasa en la cueva",
+        "meta": "NR · 44m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/qoReo3XyPF4xrWMA5zq84CkKI8O.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E19: Lo que pasa en la cueva",
+        "hiddenCode": "T5 E19",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E20: Ragnarök",
+        "meta": "NR · 45m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/6PQWhAgRNXeg4kNagCP5soaK4Y3.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T5 E20: Ragnarök",
+        "hiddenCode": "T5 E20",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      }
+    ]
+  },
+  {
+    "season": "Temporada 6",
+    "episodes": [
+      {
+        "title": "E1: Nuevos Comienzos",
+        "meta": "NR · 46m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/o3L1c9Fsw5G92zOEOrPi5RmyAcx.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E1: Nuevos Comienzos",
+        "hiddenCode": "T6 E1",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E2: El Profeta",
+        "meta": "NR · 44m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/w7ZBnpkkbDuACKm3XUCOEEomzda.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E2: El Profeta",
+        "hiddenCode": "T6 E2",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E3: Fantasmas, Dioses y Perros que corren",
+        "meta": "NR · 44m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/9blglyXt9RWGDBGBhWr3STaDtKe.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E3: Fantasmas, Dioses y Perros que corren",
+        "hiddenCode": "T6 E3",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E4: Todos los Prisioneros",
+        "meta": "NR · 46m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/eFj6z3QOKVwdc9yJnEBCFBfqlSM.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E4: Todos los Prisioneros",
+        "hiddenCode": "T6 E4",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E5: Momento Clave",
+        "meta": "NR · 44m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/5ZQfIh4Eq924DYiBFcnb3nNTqDk.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E5: Momento Clave",
+        "hiddenCode": "T6 E5",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E6: La Muerte y La Serpiente",
+        "meta": "NR · 47m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/8l5jE8Ue1g9HZn417vbcHrvgaD5.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E6: La Muerte y La Serpiente",
+        "hiddenCode": "T6 E6",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E7: La Doncella de Hielo",
+        "meta": "NR · 45m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/mXzDiFWFiII28bCwRhD08OS1OuP.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E7: La Doncella de Hielo",
+        "hiddenCode": "T6 E7",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E8: Valhalla Puede Esperar",
+        "meta": "NR · 46m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/qQz3GyZvuWHIDVmwlBP2k4eoQQ2.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E8: Valhalla Puede Esperar",
+        "hiddenCode": "T6 E8",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E9: Resurrección",
+        "meta": "NR · 46m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/mW72v3NPSSja5fBKnjKNvMYnRZL.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E9: Resurrección",
+        "hiddenCode": "T6 E9",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E10: Los mejores planes",
+        "meta": "NR · 51m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/7jQkjDessT3JB36TMDv6uMkb25q.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E10: Los mejores planes",
+        "hiddenCode": "T6 E10",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E11: Rey de reyes",
+        "meta": "NR · 47m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/aCoYfoKTSMzmorUGLtetbFLAu3j.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E11: Rey de reyes",
+        "hiddenCode": "T6 E11",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E12: Todos cambian",
+        "meta": "NR · 47m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/78xct2iRITk4xw49tIO8SdklcgS.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E12: Todos cambian",
+        "hiddenCode": "T6 E12",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E13: La señal",
+        "meta": "NR · 46m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/7gGkUeTPXXTTKxNVLtEywqzT0LF.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E13: La señal",
+        "hiddenCode": "T6 E13",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E14: Almas perdidas",
+        "meta": "NR · 47m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/rwV2fN5TnKumTdPk1PuT8abJWrR.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E14: Almas perdidas",
+        "hiddenCode": "T6 E14",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E15: Todos en altamar",
+        "meta": "NR · 47m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/tDJx5ctSRoiHPJaW6FttobxZQ36.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E15: Todos en altamar",
+        "hiddenCode": "T6 E15",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E16: La gota que colmó el vaso",
+        "meta": "NR · 45m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/xEtHizRmll7cXnE4iho04lHx4nM.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E16: La gota que colmó el vaso",
+        "hiddenCode": "T6 E16",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E17: La balsa de la Medusa",
+        "meta": "NR · 45m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/bJJskMzn4HGgKWAXKXzvU684zWe.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E17: La balsa de la Medusa",
+        "hiddenCode": "T6 E17",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E18: Solo es magia",
+        "meta": "NR · 45m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/7YdP8WQEqg6r03wpw6OeLxvNMoF.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E18: Solo es magia",
+        "hiddenCode": "T6 E18",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E19: Alguien te da...",
+        "meta": "NR · 46m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/ctmbwLgqQE3BPvLiAEP9VS81HGd.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E19: Alguien te da...",
+        "hiddenCode": "T6 E19",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      },
+      {
+        "title": "E20: El último acto",
+        "meta": "NR · 51m · 2013",
+        "thumbnail": "https://image.tmdb.org/t/p/w300/1qJ5CMO7vLvU4Hw04hVLtK5d39d.jpg",
+        "videos": {
+          "latino": "",
+          "sub": ""
+        },
+        "downloadUrl": "",
+        "episodeCode": "T6 E20: El último acto",
+        "hiddenCode": "T6 E20",
+        "intro": {
+          "start": 0,
+          "end": 0
+        }
+      }
+    ]
+  }
+];
+
+
+    // 🔧 Ajusta automáticamente los episodios para que tengan videoUrl inicial
+(function() {
+  const preferred = localStorage.getItem('preferredLang') || 'latino';
+
+  window.playlist.forEach(season => {
+    season.episodes.forEach(ep => {
+      // Si no tiene videoUrl pero sí videos, crea uno usando el idioma preferido
+      if (!ep.videoUrl && ep.videos) {
+        ep.videoUrl = ep.videos[preferred] || ep.videos.latino || ep.videos.sub;
+      }
+    });
+  });
+
+  console.log('[playlist] Normalizada con idioma preferido:', preferred);
+})();
+
+
+</script>
+<script src="../player-series.js"></script>
+<script type="module" src="../player-series-module.js"></script>
+<script src="../wakelock.js"></script>
+<script src="../nav.js"></script>
+
+
+<script src="/ads.js" defer></script>
+<script src="/ads.js" defer></script>
+</body>
+</html>
