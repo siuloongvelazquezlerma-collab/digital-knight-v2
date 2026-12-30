@@ -167,6 +167,7 @@ document.addEventListener("dragstart", function(event) {
 });
   
 const swiperInstances = {};
+const SWIPER_ROTATION_INTERVAL = 30 * 60 * 1000;
 const tabs = document.querySelectorAll('.tab');
 const sections = document.querySelectorAll('.mySwiper');
 const overlay = document.getElementById('transitionOverlay');
@@ -373,17 +374,18 @@ async function cargarSwiperInicio() {
 
         const datos = await respuesta.json();
 
-        console.log("🟢 JSON cargado:", datos);
+        const conjuntosSwiper = datos.conjuntos || datos;
+        const itemsSwiper = datos.items || null;
+        console.log("🟢 JSON cargado. Conjuntos disponibles:", Object.keys(conjuntosSwiper).length);
 
       // ==========================================
-// 🎲 SELECCIÓN INTELIGENTE DE CONJUNTO
-//
-// PRIORIDAD:
-// 1. Si existe un estreno → mostrar su conjunto inmediatamente
-// 2. Si no hay estreno → sistema normal de 30 minutos
-// ==========================================
+      // ROTACIÓN SECUENCIAL DE CONJUNTOS
+      // Cada conjunto cubre un bloque distinto del catálogo.
+      // Se avanza al siguiente cada 30 minutos para que
+      // los usuarios recorran todo el contenido publicado.
+      // ==========================================
 
-const nombresConjuntos = Object.keys(datos);
+const nombresConjuntos = Object.keys(conjuntosSwiper);
 
 const STORAGE_CONJUNTO = 'dk_swiper_conjunto';
 const STORAGE_TIEMPO = 'dk_swiper_conjunto_time';
@@ -399,150 +401,24 @@ const tiempoGuardado =
         10
     );
 
-const TREINTA_MINUTOS = 30 * 60 * 1000;
+const indiceActual = nombresConjuntos.indexOf(conjuntoElegido);
+const conjuntoValido =
+  indiceActual >= 0 &&
+  (ahora - tiempoGuardado) < SWIPER_ROTATION_INTERVAL;
 
+if (!conjuntoValido) {
+  const indiceSiguiente = indiceActual >= 0
+    ? (indiceActual + 1) % nombresConjuntos.length
+    : Math.floor(Math.random() * nombresConjuntos.length);
 
-// ==========================================
-// 🔥 BUSCAR CONJUNTOS QUE TENGAN ESTRENO
-// ==========================================
+  conjuntoElegido = nombresConjuntos[indiceSiguiente];
 
-const conjuntosConEstreno = [];
+  localStorage.setItem(STORAGE_CONJUNTO, conjuntoElegido);
+  localStorage.setItem(STORAGE_TIEMPO, ahora.toString());
 
-nombresConjuntos.forEach(nombreConjunto => {
-
-    const conjuntoActual = datos[nombreConjunto];
-
-    if (!conjuntoActual) return;
-
-    let tieneEstreno = false;
-
-    Object.keys(conjuntoActual).forEach(sectionId => {
-
-        const lista = conjuntoActual[sectionId];
-
-        if (!Array.isArray(lista)) return;
-
-        const encontrado = lista.some(item =>
-            item &&
-            item.estreno === true
-        );
-
-        if (encontrado) {
-            tieneEstreno = true;
-        }
-
-    });
-
-    if (tieneEstreno) {
-
-        conjuntosConEstreno.push(
-            nombreConjunto
-        );
-
-    }
-
-});
-
-
-// ==========================================
-// 🚨 SI EXISTE UN ESTRENO
-//
-// EL ESTRENO TIENE PRIORIDAD ABSOLUTA
-// NO IMPORTA SI TODAVÍA NO HAN PASADO 30 MINUTOS
-// ==========================================
-
-if (conjuntosConEstreno.length > 0) {
-
-    // Si hay varios conjuntos con estreno,
-    // elegir uno de ellos aleatoriamente.
-
-    conjuntoElegido =
-        conjuntosConEstreno[
-            Math.floor(
-                Math.random() *
-                conjuntosConEstreno.length
-            )
-        ];
-
-
-    // Guardamos inmediatamente el conjunto
-    // para mantenerlo mientras exista el estreno.
-
-    localStorage.setItem(
-        STORAGE_CONJUNTO,
-        conjuntoElegido
-    );
-
-    localStorage.setItem(
-        STORAGE_TIEMPO,
-        ahora.toString()
-    );
-
-
-    console.log(
-        `🔥 ESTRENO DETECTADO → prioridad inmediata: ${conjuntoElegido}`
-    );
-
-    console.log(
-        `📌 Conjuntos con estreno:`,
-        conjuntosConEstreno
-    );
-
-}
-
-
-// ==========================================
-// 🎲 SI NO HAY ESTRENOS
-//
-// FUNCIONAMIENTO NORMAL DE 30 MINUTOS
-// ==========================================
-
-else {
-
-    const conjuntoValido =
-        conjuntoElegido &&
-        nombresConjuntos.includes(conjuntoElegido) &&
-        (ahora - tiempoGuardado) < TREINTA_MINUTOS;
-
-
-    // ==========================================
-    // SI YA PASARON 30 MINUTOS
-    // ==========================================
-
-    if (!conjuntoValido) {
-
-        conjuntoElegido =
-            nombresConjuntos[
-                Math.floor(
-                    Math.random() *
-                    nombresConjuntos.length
-                )
-            ];
-
-        localStorage.setItem(
-            STORAGE_CONJUNTO,
-            conjuntoElegido
-        );
-
-        localStorage.setItem(
-            STORAGE_TIEMPO,
-            ahora.toString()
-        );
-
-        console.log(
-            `🎲 Nuevo conjunto elegido: ${conjuntoElegido}`
-        );
-
-    }
-
-    else {
-
-        console.log(
-            `♻️ Manteniendo conjunto: ${conjuntoElegido}`
-        );
-
-    }
-
+  console.log(`🔄 Nuevo conjunto de catálogo: ${conjuntoElegido}`);
+} else {
+  console.log(`♻️ Manteniendo conjunto: ${conjuntoElegido}`);
 }
 
 
@@ -573,7 +449,7 @@ if (
 
 }
 
-const conjunto = datos[conjuntoElegido];
+const conjunto = conjuntosSwiper[conjuntoElegido];
 
 if (!conjunto) {
     throw new Error(`No existe el conjunto seleccionado: ${conjuntoElegido}`);
@@ -594,7 +470,13 @@ if (!conjunto) {
 
             wrapper.innerHTML = '';
 
-            conjunto[sectionId].forEach(item => {
+            conjunto[sectionId].forEach(itemRef => {
+
+              const item = typeof itemRef === 'string' && itemsSwiper
+                ? itemsSwiper[itemRef]
+                : itemRef;
+
+              if (!item) return;
 
                 const slide = document.createElement('div');
 
@@ -2201,8 +2083,8 @@ loadFloatingNotification();
 async function cargarCatalogoEnCategorias() {
   const idsExcluidosDeCarruseles = new Set(['telegram-comunidad', 'dinamica-premium']);
   const categorias = [
-    { tabId: 'series', key: 'movie', title: 'Más películas' },
-    { tabId: 'peliculas', key: 'series', title: 'Más series' },
+    { tabId: 'peliculas', key: 'movie', title: 'Más películas' },
+    { tabId: 'series', key: 'series', title: 'Más series' },
     { tabId: 'hbo', key: 'family', title: 'Para ver en familia' },
     { tabId: 'documentales', key: 'anime', title: 'Más anime' },
     { tabId: 'mi-lista', key: 'dorama', title: 'Más doramas' }
@@ -2235,7 +2117,12 @@ async function cargarCatalogoEnCategorias() {
     const root = obtenerCategoriaRaiz(item);
 
     if (key === 'movie') return type === 'movie';
-    if (key === 'series') return type === 'series';
+    if (key === 'series') {
+      return ['series', 'tv'].includes(type) &&
+        root !== 'doramas' &&
+        root !== 'anime' &&
+        !genres.includes('anime');
+    }
     if (key === 'family') return genres.includes('familia');
     if (key === 'anime') {
       return type === 'anime' || genres.includes('anime') || root === 'anime';
@@ -2388,6 +2275,35 @@ document.addEventListener('DOMContentLoaded', async () => {
             swiperInstances.inicio.autoplay.start();
 
         }
+
+        const actualizarSwipers = async () => {
+          const actualizado = await cargarSwiperInicio();
+          if (!actualizado) return;
+
+          Object.values(swiperInstances).forEach(swiper => {
+            if (!swiper || swiper.destroyed) return;
+            swiper.autoplay.stop();
+            swiper.update();
+            swiper.slideTo(0, 0, false);
+            swiper.autoplay.start();
+          });
+
+          const swiperVisible = document.querySelector('.mySwiper[style*="display: block"]');
+          if (swiperVisible) updateBackground(swiperVisible);
+
+          console.log('🔄 Swipers actualizados automáticamente después de 30 minutos');
+        };
+
+        const ultimaRotacion = Number(localStorage.getItem('dk_swiper_conjunto_time') || 0);
+        const tiempoHastaRotacion = Math.max(
+          0,
+          SWIPER_ROTATION_INTERVAL - (Date.now() - ultimaRotacion)
+        );
+
+        window.setTimeout(async () => {
+          await actualizarSwipers();
+          window.setInterval(actualizarSwipers, SWIPER_ROTATION_INTERVAL);
+        }, tiempoHastaRotacion);
 
     } else {
 

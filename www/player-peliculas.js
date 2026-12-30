@@ -189,13 +189,13 @@ const thumb = document.getElementById('thumb'); // si existe
 // Imagen que se muestra al pausar. Puedes definir 3 URLs en
 // window.DK_PAUSE_AD_IMAGES para que cambien aleatoriamente cada vez que pauses.
 const DK_PAUSE_AD_IMAGE_URL = window.DK_PAUSE_AD_IMAGE_URL ||
-  'https://od.lk/s/M18zMzk3MTAxODFfTkVja2c/derry.jpg';
+  '';
 const DK_PAUSE_AD_IMAGES = Array.isArray(window.DK_PAUSE_AD_IMAGES)
   ? window.DK_PAUSE_AD_IMAGES.filter(Boolean)
   : [
       DK_PAUSE_AD_IMAGE_URL,
-      'https://od.lk/s/M18zMzk3MTA2MDdfbTFnd1Q/Emperatriz.jpg',
-      'https://od.lk/s/M18zMzk3MTE3ODJfZUQyM3E/premium.jpg'
+      '',
+      ''
     ];
 
 const pauseAd = document.createElement('div');

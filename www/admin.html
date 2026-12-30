@@ -143,7 +143,9 @@
   display: none;
   background: #1c1c28;
   border-radius: 12px;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  max-height: min(60vh, 560px);
   margin-top: 6px;
   margin-bottom: 18px;
   border: 1px solid rgba(255,255,255,.06);
@@ -390,6 +392,7 @@ select{
 // ==========================
 
 let movies = [];
+let currentSearchResults = [];
 
 async function loadMovies() {
 
@@ -422,7 +425,13 @@ const searchResults = document.getElementById("searchResults");
 
 search.addEventListener("input", () => {
 
-    const text = search.value.trim().toLowerCase();
+    const normalizeSearchText = value => String(value || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLocaleLowerCase()
+      .trim();
+
+    const text = normalizeSearchText(search.value);
 
     if (text.length < 2) {
         searchResults.style.display = "none";
@@ -430,72 +439,87 @@ search.addEventListener("input", () => {
         return;
     }
 
-    const results = movies.filter(movie => {
+    const results = movies
+      .map((movie, index) => {
+        const title = normalizeSearchText(movie.title);
+        const aliases = Array.isArray(movie.hiddenTitles)
+          ? movie.hiddenTitles.map(normalizeSearchText)
+          : [];
+        const titleMatch = title.includes(text);
+        const aliasMatch = aliases.some(alias => alias.includes(text));
 
-     
+        if (!titleMatch && !aliasMatch) return null;
 
-        if (movie.title &&
-            movie.title.toLowerCase().includes(text))
-            return true;
+        const rank = title === text ? 0
+          : title.startsWith(text) ? 1
+          : titleMatch ? 2
+          : 3;
 
-        if (movie.hiddenTitles) {
+        return { movie, index, rank };
+      })
+      .filter(Boolean)
+      .sort((a, b) => a.rank - b.rank || a.movie.title.localeCompare(b.movie.title, 'es'));
 
-            return movie.hiddenTitles.some(t =>
-                t.toLowerCase().includes(text)
-            );
-
-        }
-
-        return false;
-
-    }).slice(0,8);
-
+    currentSearchResults = results.map(result => result.movie);
     showResults(results);
 
 });
 
 function showResults(results){
 
-    if(results.length===0){
+    searchResults.style.display="block";
 
-        searchResults.style.display="none";
-        searchResults.innerHTML="";
-
+    if (results.length === 0) {
+        searchResults.innerHTML = '<div class="search-details" style="padding: 10px 12px;">Sin resultados</div>';
         return;
     }
 
-    searchResults.style.display="block";
+    const escapeHtml = value => String(value || '').replace(/[&<>"']/g, character => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    })[character]);
 
-    searchResults.innerHTML = results.map(movie=>`
+    searchResults.innerHTML = `
+  <div class="search-details" style="padding: 10px 12px;">${results.length} resultados</div>
+  ${results.map(({ movie }, resultIndex)=>`
 
 <div class="search-item"
-     onclick='selectMovie(${JSON.stringify(movie.title)})'>
+     data-result-index="${resultIndex}">
 
-    <img src="${movie.poster}">
+    <img src="${escapeHtml(movie.poster)}" alt="">
 
     <div class="search-info">
 
         <div class="search-title">
-            ${movie.title}
+            ${escapeHtml(movie.title)}
         </div>
 
         <div class="search-details">
-            ${movie.details}
+          ${escapeHtml([movie.type, movie.details].filter(Boolean).join(' · '))}
         </div>
 
     </div>
 
 </div>
 
-`).join("");
+`).join('')}`;
 
 }
 
-window.selectMovie = function (title) {
+searchResults.addEventListener('click', event => {
+  const result = event.target.closest('[data-result-index]');
+  if (!result) return;
 
-console.log("Seleccionada:", title);
+  const movie = currentSearchResults[Number(result.dataset.resultIndex)];
+  if (movie) selectMovie(movie);
+});
 
-const movie = movies.find(m => m.title === title);
+function selectMovie(movie) {
+
+console.log("Seleccionada:", movie?.title);
 
     if (!movie) return;
 
