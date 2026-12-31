@@ -221,13 +221,13 @@ let hideControlsTimeout;
 })();
 
 const DK_PAUSE_AD_IMAGE_URL = window.DK_PAUSE_AD_IMAGE_URL ||
-  '';
+  'https://image.tmdb.org/t/p/original/wVxQE8AziRdkGWXshjRsiXMXSzG.jpg';
 const DK_PAUSE_AD_IMAGES = Array.isArray(window.DK_PAUSE_AD_IMAGES)
   ? window.DK_PAUSE_AD_IMAGES.filter(Boolean)
   : [
       DK_PAUSE_AD_IMAGE_URL,
-      '',
-      ''
+      'https://od.lk/s/M18zNDAzMzk1ODlfd2lhNXA/Tobf8OuTcUhejXM8g.webp',
+      'https://image.tmdb.org/t/p/original/gNIwh41v7Pe8hwF8XEu5JdH4s6B.jpg'
     ];
 
 const pauseAd = document.createElement('div');
