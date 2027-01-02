@@ -2485,24 +2485,81 @@ a, button, select, textarea {
   align-items: center;
   z-index: 999999999;
   overflow: hidden;
-  transition: opacity 1s ease;
+  transition: opacity 0.65s ease, filter 0.65s ease, transform 0.65s cubic-bezier(.22, 1, .36, 1);
+}
+
+#opening.is-leaving {
+  opacity: 0;
+  filter: blur(10px);
+  transform: scale(1.025);
+}
+
+#opening.is-leaving #logo-opening {
+  animation: introExit 0.65s cubic-bezier(.2, .7, .2, 1) forwards;
+}
+
+#opening.is-leaving #loader-opening {
+  opacity: 0;
+  transition: opacity 0.38s ease;
+}
+
+#opening-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.opening-logo-slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.opening-logo-slot::before {
+  content: "";
+  position: absolute;
+  inset: -75px -90px;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(145, 239, 255, 0.88) 0%,
+    rgba(57, 190, 255, 0.58) 24%,
+    rgba(30, 119, 255, 0.3) 48%,
+    transparent 74%
+  );
+  filter: blur(17px);
+  opacity: 0.95;
+  transform: scale(0.9);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+  pointer-events: none;
+}
+
+#opening.is-leaving .opening-logo-slot::before {
+  opacity: 0;
+  transform: scale(1.25);
+}
+
+.opening-logo-slot > img {
+  position: relative;
+  z-index: 1;
 }
 
 #opening img {
   width: 280px;
   opacity: 0;
   transform-origin: center;
-  animation:
-    introShow 2.1s cubic-bezier(.16, 1, .3, 1) forwards,
-    introExit 2s cubic-bezier(.2, .7, .2, 1) 5.1s forwards,
-    glow 3.6s ease-in-out infinite alternate;
+  animation: introShow 2.1s cubic-bezier(.16, 1, .3, 1) forwards;
 }
     
 @keyframes introShow {
   0% {
     opacity: 0;
     transform: scale(.4);
-    filter: brightness(0.8) drop-shadow(0 0 0 rgba(0,245,255,0));
+    filter: brightness(0.8) drop-shadow(0 0 0 rgba(0, 245, 255, 0));
   }
   30% {
     opacity: 1;
@@ -2516,27 +2573,18 @@ a, button, select, textarea {
 }
 
 @keyframes introExit {
-  0% {
+  from {
     opacity: 1;
     transform: scale(1) translateZ(0);
     filter: brightness(1.45) blur(0) drop-shadow(0 0 24px rgba(0, 217, 255, 0.9));
   }
-  100% {
+  to {
     opacity: 0;
     transform: scale(5.2) translateZ(0);
     filter: brightness(1.8) blur(1.2px) drop-shadow(0 0 32px rgba(0, 217, 255, 1));
   }
 }
 
-@keyframes glow {
-  from {
-    filter: brightness(1.05) drop-shadow(0 0 10px rgba(0, 245, 255, 0.28));
-  }
-  to {
-    filter: brightness(1.55) drop-shadow(0 0 28px rgba(0, 217, 255, 1));
-  }
-}
-    
     #loader-opening {
       width: 60px;
       height: 60px;
